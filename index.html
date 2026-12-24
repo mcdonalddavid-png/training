@@ -627,6 +627,20 @@ function tonFor(date, prog){
     if(t[i][0]===date && t[i][1]===w) return t[i][2];
   return null;
 }
+/* The one place that knows where an exercise keeps its history. A numeric
+   exercise holds it at index 8; one measured in springs or bands holds it in
+   a trailing object. Reading the wrong one is how the Exercises list came to
+   disagree with the page it opens. */
+function exHistory(e){
+  if(!e || !e.length) return [];
+  if(e[8] && e[8].length) return e[8];
+  for(var i=0;i<e.length;i++){
+    if(e[i] && typeof e[i]==="object" && e[i].sessions && e[i].sessions.length)
+      return e[i].sessions;
+  }
+  if(e[4] && e[4].length) return e[4];
+  return [];
+}
 function exKeyByName(name){
   var ex=D.ex||{};
   for(var k in ex) if(ex[k][1]===name) return k;
@@ -1879,10 +1893,15 @@ function viewExercises(app){
         var dt=el("span","dot"); dt.style.background=meta.color; row.appendChild(dt);
         var m=el("div","m");
         m.appendChild(el("div","n",e[1]));
-        var ses=(e[8]||[]).length;
+        /* An exercise measured in springs or bands keeps its history in the
+           entry's trailing object, not at index 8. This row read index 8 only,
+           so every reformer exercise said "no sessions yet" above a detail
+           page full of them. One accessor now, used in both places. */
+        var hist=exHistory(e);
+        var ses=hist.length;
         m.appendChild(el("div","s", ses?(ses+" session"+(ses===1?"":"s")):"no sessions yet"));
         row.appendChild(m);
-        var cur=e[8]&&e[8].length ? e[8][e[8].length-1][1] : null;
+        var cur=ses ? hist[ses-1][1] : null;
         if(cur!=null){ var v=el("div","v", cur+(e[2]?" "+e[2]:""));
           v.style.color=meta.color; row.appendChild(v); }
         var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
