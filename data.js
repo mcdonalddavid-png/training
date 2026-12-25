@@ -1,7 +1,7 @@
 /* Generated from McDonald_Training_Database.xlsx. Do not edit by hand. */
 const DATA = {
  "since": "2025-08-22",
- "checked": "24 December 2026",
+ "checked": "26 December 2026",
  "ep": "Tyrone Boissezon, overseen by Sophie Caldwell",
  "venue": "Knox Leisureworks, Boronia",
  "source": "Generated from McDonald_Training_Database.xlsx",
@@ -36647,6 +36647,11 @@ const DATA = {
    "date": "2026-11-06",
    "program": "Program 2",
    "why": "Travelling, 5 to 8 November"
+  },
+  {
+   "date": "2026-12-25",
+   "program": "Program 3",
+   "why": "Christmas Day, the gym was closed. Moved to Boxing Day."
   }
  ],
  "restingHR": [
@@ -66005,6 +66010,173 @@ const DATA = {
      "load": "Yellow",
      "workout": "WR",
      "status": "Done"
+    }
+   ]
+  },
+  "2026-12-25": {},
+  "2026-12-26": {
+   "Program 3": [
+    {
+     "section": "WARM-UP",
+     "ex": "Foam rolling - ITB & quads",
+     "sets": "-",
+     "reps": "5 min",
+     "load": "-",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "WARM-UP",
+     "ex": "Quad and patella stretch - dynamic swing",
+     "sets": "-",
+     "reps": "1 min x 4",
+     "load": "-",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "WARM-UP",
+     "ex": "Cable internal rotation",
+     "sets": "3",
+     "reps": "10 e/s",
+     "load": "6.25 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "WARM-UP",
+     "ex": "Cable external rotation",
+     "sets": "3",
+     "reps": "10 e/s",
+     "load": "6.25 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "WARM-UP",
+     "ex": "Wall sit",
+     "sets": "1",
+     "reps": "60 seconds",
+     "load": "Bodyweight",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "WARM-UP",
+     "ex": "Foam roller wall slides",
+     "sets": "1",
+     "reps": "15",
+     "load": "Blue band",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "WARM-UP",
+     "ex": "Stair Master",
+     "sets": "1",
+     "reps": "5 min",
+     "load": "Level 5-10",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Lat pulldowns",
+     "sets": "3",
+     "reps": "10",
+     "load": "55 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "DB bent-over rows",
+     "sets": "3",
+     "reps": "12",
+     "load": "17.5 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Sled push",
+     "sets": "3",
+     "reps": "4 laps",
+     "load": "140 kg on sled",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Farmers carry",
+     "sets": "3",
+     "reps": "4 laps",
+     "load": "30 kg / arm",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Landmine press",
+     "sets": "3",
+     "reps": "8 e/s",
+     "load": "15 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Leg curl",
+     "sets": "3",
+     "reps": "10",
+     "load": "65 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Bicep curl",
+     "sets": "3",
+     "reps": "12",
+     "load": "12.5 kg each hand",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Y-raise against bench",
+     "sets": "3",
+     "reps": "10",
+     "load": "4 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Pallof press rotation",
+     "sets": "3",
+     "reps": "10 e/s",
+     "load": "6.25 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "MAIN SET",
+     "ex": "Pallof press marching",
+     "sets": "3",
+     "reps": "10 e/s",
+     "load": "6.25 kg",
+     "workout": "W3",
+     "status": "Scheduled"
+    },
+    {
+     "section": "COOL-DOWN",
+     "ex": "Quad and patella stretch - static hold",
+     "sets": "-",
+     "reps": "1 min x 4",
+     "load": "-",
+     "workout": "W3",
+     "status": "Scheduled"
     }
    ]
   }
