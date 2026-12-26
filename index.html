@@ -129,6 +129,10 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .vl{flex:1;min-width:0}
 .vl b{display:block;font-size:15px;font-weight:600}
 .vl em{font-style:normal;font-weight:700;font-size:12px}
+/* The reading count and the latest value are context, not the headline:
+   caption size, secondary colour. Without this rule they inherited body
+   text and competed with the measure's own name. */
+.vl .s{font-size:12px;line-height:16px;color:var(--sec);margin-top:2px}
 .vv{flex:0 0 auto;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;
   font-family:var(--font-rnd);text-align:right;min-width:3.2em}
 .vv small{display:block;font-size:11px;color:var(--sec);font-weight:500}
@@ -430,7 +434,11 @@ function colFor(p, date){ return PAL[date ? widAt(date,p) : wid(p)] || "#8E8E93"
 var TODAY = new Date();
 
 /* ------------------------------------------------------------------ state */
-var state = { tab:"today", stack:[], seg:"p1", q:"", range:"all" };
+var state = { tab:"today", stack:[], seg:"p1", q:"", range:"all",
+              /* Body section windows, keyed by section name. Default a
+                 month: that is what "lately" means when David tells an
+                 EP where a number sits. */
+              bodyRange:{} };
 function go(view){ state.stack.push(view); window.scrollTo(0,0); render(); }
 function back(){ state.stack.pop(); window.scrollTo(0,0); render(); }
 function setTab(t){ state.tab=t; state.stack=[]; window.scrollTo(0,0); render(); }
@@ -1106,20 +1114,117 @@ function sinceStart(v){
   var dd=Math.round((v.latest[1]-v.baseline.value)*10)/10;
   return { drop:Math.abs(dd), dir:dd<0?"down":"up", base:v.baseline };
 }
-function vitalRow(k){
+/* Ranges for the Body page. A single latest reading is the wrong thing to show
+   a third party: on 26 Dec 2026 David's resting heart rate read 62, the
+   Christmas spike, while his month sits near 59. An EP reading 62 off this
+   page would think he had been misreporting himself. So each section picks a
+   window and every row shows the AVERAGE over it, with the latest reading kept
+   underneath rather than hidden. David, 26 Dec 2026. */
+/* 28 days rather than a calendar month, and it opens there. Four whole weeks
+   counts every weekday the same number of times; a 30-day window counts two of
+   them twice, which bends an average for anyone who trains to a weekly
+   pattern, as David does. His request, 26 Dec 2026. */
+var RANGES=[["w","Week",7],["m","28 days",28],["q","3 Months",90],
+            ["y","Year",365],["all","All time",0]];
+
+function rangeDays(id){
+  for(var i=0;i<RANGES.length;i++) if(RANGES[i][0]===id) return RANGES[i][2];
+  return 30;
+}
+function rangeLabel(id){
+  for(var i=0;i<RANGES.length;i++) if(RANGES[i][0]===id) return RANGES[i][1];
+  return "28 days";
+}
+/* Counted back from the last day the data covers, not from the newest reading
+   in this particular series: a weight last taken nine days ago must not be
+   allowed to masquerade as "this week". */
+function windowed(series, days){
+  if(!series || !series.length) return [];
+  if(!days) return series.slice();
+  var end = D.currentTo || series[series.length-1][0];
+  var d = new Date(end+"T00:00:00");
+  d.setDate(d.getDate()-(days-1));
+  var cut = d.toISOString().slice(0,10);
+  return series.filter(function(p){ return p[0] >= cut; });
+}
+function avgOf(series){
+  if(!series || !series.length) return null;
+  var t=0; for(var i=0;i<series.length;i++) t+=series[i][1];
+  return t/series.length;
+}
+/* Round an average no finer than the readings it came from: averaging whole
+   step counts must not produce 6,482.33 steps. */
+function dpOf(series){
+  var dp=0;
+  for(var i=0;i<series.length;i++){
+    var str=String(series[i][1]), dot=str.indexOf(".");
+    if(dot>=0) dp=Math.max(dp, str.length-dot-1);
+  }
+  return Math.min(dp,2);
+}
+function roundLike(x, series){
+  /* One decimal, because an average of whole readings genuinely lands between
+     them: 50.7 bpm carries information that 51 throws away. Anything in the
+     thousands stays whole, since 6,482.3 steps is a false precision. */
+  if(Math.abs(x)>=1000) return Math.round(x);
+  var dp=Math.max(dpOf(series),1), f=Math.pow(10,Math.min(dp,2));
+  return Math.round(x*f)/f;
+}
+
+function vitalRow(k, rangeId){
   var v=(D.vitals||{})[k]; if(!v) return el("span");
+  var days=rangeDays(rangeId||"m");
+  var win=windowed(v.series, days);
   var r=el("button","vr");
   var l=el("div","vl");
   l.appendChild(el("b",null,v.label));
-  var dw=deltaWord(v);
-  var em=el("em",null,dw.w); em.style.color=dw.c; l.appendChild(em);
-  var ss=sinceStart(v);
-  if(ss) l.appendChild(el("div","s", ss.base.value+" to "+v.latest[1]+" "+v.unit+
-    ", "+ss.dir+" "+ss.drop+" since "+fmtY(ss.base.date)));
+
+  if(win.length){
+    /* Against the matching window before it, not first reading against last.
+       A daily measure bounces: resting heart rate ran 51 at the start of the
+       month and 62 on Christmas, which as first-against-last reads "up 10"
+       beside an average that barely moved. Period against period is the
+       comparison that means something, and it is what Apple's Trends does. */
+    var prev=windowed(v.series, days?days*2:0);
+    var cmp=days ? prev.slice(0, Math.max(0, prev.length-win.length)) : [];
+    if(cmp.length){
+      var dw=deltaWord({first:avgOf(cmp), last:avgOf(win), good:v.good});
+      var em=el("em",null,dw.w+(dw.w==="steady"?"":" on the period before"));
+      em.style.color=dw.c; l.appendChild(em);
+    }
+    l.appendChild(el("div","s", win.length+(win.length===1?" reading":" readings")+
+      ", latest "+(v.latestPair||nfmt(v.latest[1]))+" on "+fmt(v.latest[0])));
+    /* The whole-record line, where there is a stated starting point. Dropped
+       by accident when this row was rewritten for windows on 26 Dec 2026, and
+       the spec check caught it: David's 118 kg first weigh-in is a fact he
+       gave me, and the only place it appears. */
+    var ss=sinceStart(v);
+    if(ss) l.appendChild(el("div","s", ss.base.value+" to "+v.latest[1]+" "+v.unit+
+      ", "+ss.dir+" "+ss.drop+" since "+fmtY(ss.base.date)));
+  } else {
+    var em0=el("em",null,"no readings"); em0.style.color="var(--sec)";
+    l.appendChild(em0);
+    l.appendChild(el("div","s", "nothing in the last "+
+      rangeLabel(rangeId||"m").toLowerCase()+". Latest "+
+      (v.latestPair||nfmt(v.latest[1]))+" "+v.unit+" on "+fmtY(v.latest[0])));
+  }
   r.appendChild(l);
   var sp=el("span"); sp.style.cssText="flex:0 0 68px";
-  sp.innerHTML=spark(v.series, v.color); r.appendChild(sp);
-  var vv=el("div","vv", v.latestPair || nfmt(v.latest[1]));
+  sp.innerHTML=spark(win.length>1?win:v.series, v.color); r.appendChild(sp);
+
+  var shown;
+  if(!win.length){
+    shown = "\u2013";
+  } else if(v.pair && v.second){
+    /* Blood pressure averages both numbers or neither: a mean systolic beside
+       a latest diastolic would be a reading nobody ever had. */
+    var dia=windowed(v.second, days);
+    shown = nfmt(roundLike(avgOf(win), win)) + "/" +
+            (dia.length ? nfmt(roundLike(avgOf(dia), dia)) : "\u2013");
+  } else {
+    shown = nfmt(roundLike(avgOf(win), win));
+  }
+  var vv=el("div","vv", shown);
   vv.style.color=v.color; vv.appendChild(el("small",null,v.unit));
   r.appendChild(vv);
   r.onclick=function(){ state.tab="body"; state.stack=[{v:"vital",id:k}];
@@ -1779,9 +1884,25 @@ function viewBody(app){
     var keys=g[1].filter(function(k){ return V[k]; });
     if(!keys.length) return;
     defs.push({ key:"g"+g[0], label:g[0], build:function(){
-      var out=[el("div","lbl",g[0])];
+      var gid=g[0];
+      var sel=(state.bodyRange && state.bodyRange[gid]) || "m";
+      var out=[el("div","lbl",gid)];
+      /* The range control sits with its section, so Heart and Sleep can be
+         read over different windows: a resting heart rate is a month-long
+         story, a night's temperature is a week-long one. */
+      var seg=el("div","seg");
+      RANGES.forEach(function(rg){
+        var b=el("button", sel===rg[0]?"on":"", rg[1]);
+        b.onclick=function(){
+          state.bodyRange=state.bodyRange||{};
+          state.bodyRange[gid]=rg[0];
+          render();
+        };
+        seg.appendChild(b);
+      });
+      out.push(seg);
       var box=el("div","card");
-      keys.forEach(function(k){ box.appendChild(vitalRow(k)); });
+      keys.forEach(function(k){ box.appendChild(vitalRow(k, sel)); });
       out.push(box);
       return out;
     }});
