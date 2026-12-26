@@ -70,13 +70,13 @@ const DATA = {
     [
      "Cable internal rotation",
      "3 x 10 e/s. No pause",
-     "6.25 kg",
+     "8.5 kg",
      "cableinternalrotat"
     ],
     [
      "Cable external rotation",
      "3 x 10 e/s. No pause",
-     "6.25 kg",
+     "8.5 kg",
      "cableexternalrotat"
     ],
     [
@@ -213,13 +213,13 @@ const DATA = {
     [
      "Cable internal rotation",
      "3 x 10 e/s. No pause",
-     "6.25 kg",
+     "8.5 kg",
      "cableinternalrotat"
     ],
     [
      "Cable external rotation",
      "3 x 10 e/s. No pause",
-     "6.25 kg",
+     "8.5 kg",
      "cableexternalrotat"
     ],
     [
@@ -372,13 +372,13 @@ const DATA = {
     [
      "Cable internal rotation",
      "3 x 10 e/s. No pause",
-     "6.25 kg",
+     "8.5 kg",
      "cableinternalrotat"
     ],
     [
      "Cable external rotation",
      "3 x 10 e/s. No pause",
-     "6.25 kg",
+     "8.5 kg",
      "cableexternalrotat"
     ],
     [
@@ -425,15 +425,15 @@ const DATA = {
     [
      "Farmers carry",
      "3 x 4 laps",
-     "30 kg / arm",
+     "32.5 kg / arm",
      "Dumbbells. SUPERSET with sled push - at a walk",
      "farmers"
     ],
     [
      "Landmine press",
      "3 x 8 e/s",
-     "15 kg",
-     "New 27 Nov 2026. 10 to 15 kg in three weeks",
+     "17.5 kg",
+     "New 27 Nov 2026. 10 to 17.5 kg in four weeks",
      "landmine"
     ],
     [
@@ -460,14 +460,14 @@ const DATA = {
     [
      "Pallof press rotation",
      "3 x 10 e/s",
-     "6.25 kg",
-     "Matched to the marching. Was 8.75 kg on the old card",
+     "8.75 kg",
+     "",
      "pallofrot"
     ],
     [
      "Pallof press marching",
      "3 x 10 e/s",
-     "6.25 kg",
+     "8.75 kg",
      "",
      "pallofmar"
     ]
@@ -976,6 +976,10 @@ const DATA = {
     [
      "2026-12-18",
      12.5
+    ],
+    [
+     "2026-12-26",
+     12.5
     ]
    ],
    null
@@ -1157,9 +1161,13 @@ const DATA = {
     [
      "2026-09-07",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.5
     ]
    ],
-   "No thumb",
+   "No pause",
    null,
    null,
    [
@@ -1346,6 +1354,10 @@ const DATA = {
     [
      "2026-12-23",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.5
     ]
    ],
    null
@@ -1359,9 +1371,13 @@ const DATA = {
     [
      "2026-09-07",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.5
     ]
    ],
-   "No thumb",
+   "No pause",
    null,
    null,
    [
@@ -1548,6 +1564,10 @@ const DATA = {
     [
      "2026-12-23",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.5
     ]
    ],
    null
@@ -2022,6 +2042,10 @@ const DATA = {
     [
      "2026-12-18",
      17.5
+    ],
+    [
+     "2026-12-26",
+     17.5
     ]
    ],
    null
@@ -2141,6 +2165,10 @@ const DATA = {
     [
      "2026-12-04",
      30.0
+    ],
+    [
+     "2026-12-26",
+     32.5
     ]
    ],
    "Dumbbells. SUPERSET with sled push - at a walk",
@@ -2202,6 +2230,10 @@ const DATA = {
     [
      "2026-12-18",
      30.0
+    ],
+    [
+     "2026-12-26",
+     32.5
     ]
    ],
    null
@@ -2323,6 +2355,10 @@ const DATA = {
     ],
     [
      "2026-12-23",
+     15.0
+    ],
+    [
+     "2026-12-26",
      15.0
     ]
    ],
@@ -2525,6 +2561,10 @@ const DATA = {
     ],
     [
      "2026-12-23",
+     5.0
+    ],
+    [
+     "2026-12-26",
      5.0
     ]
    ],
@@ -3394,9 +3434,13 @@ const DATA = {
     [
      "2026-12-18",
      15.0
+    ],
+    [
+     "2026-12-26",
+     17.5
     ]
    ],
-   "New 27 Nov 2026. 10 to 15 kg in three weeks",
+   "New 27 Nov 2026. 10 to 17.5 kg in four weeks",
    null,
    null,
    [
@@ -3415,6 +3459,10 @@ const DATA = {
     [
      "2026-12-18",
      15.0
+    ],
+    [
+     "2026-12-26",
+     17.5
     ]
    ],
    null
@@ -3526,6 +3574,10 @@ const DATA = {
     [
      "2026-12-18",
      55.0
+    ],
+    [
+     "2026-12-26",
+     55.0
     ]
    ],
    null
@@ -3615,6 +3667,10 @@ const DATA = {
     ],
     [
      "2026-12-18",
+     65.0
+    ],
+    [
+     "2026-12-26",
      65.0
     ]
    ],
@@ -3906,6 +3962,10 @@ const DATA = {
     [
      "2026-11-25",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.75
     ]
    ],
    "",
@@ -3967,6 +4027,10 @@ const DATA = {
     [
      "2026-12-18",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.75
     ]
    ],
    null
@@ -3992,9 +4056,13 @@ const DATA = {
     [
      "2026-11-27",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.75
     ]
    ],
-   "Down from 8.75 kg on the old card",
+   "Matched to the marching",
    null,
    null,
    [
@@ -4053,6 +4121,10 @@ const DATA = {
     [
      "2026-12-18",
      6.25
+    ],
+    [
+     "2026-12-26",
+     8.75
     ]
    ],
    null
@@ -4659,6 +4731,10 @@ const DATA = {
     [
      "2026-12-23",
      4.0
+    ],
+    [
+     "2026-12-26",
+     4.0
     ]
    ],
    null
@@ -4860,6 +4936,10 @@ const DATA = {
     ],
     [
      "2026-12-23",
+     4.0
+    ],
+    [
+     "2026-12-26",
      4.0
     ]
    ],
@@ -5815,6 +5895,10 @@ const DATA = {
     [
      "2026-12-18",
      140.0
+    ],
+    [
+     "2026-12-26",
+     140.0
     ]
    ],
    null
@@ -5988,6 +6072,10 @@ const DATA = {
     ],
     [
      "2026-12-23",
+     5.0
+    ],
+    [
+     "2026-12-26",
      5.0
     ]
    ],
@@ -6824,6 +6912,10 @@ const DATA = {
     [
      "2026-12-23",
      60.0
+    ],
+    [
+     "2026-12-26",
+     60.0
     ]
    ],
    null
@@ -6857,6 +6949,10 @@ const DATA = {
     ],
     [
      "2026-12-18",
+     4.0
+    ],
+    [
+     "2026-12-26",
      4.0
     ]
    ],
@@ -36635,6 +36731,10 @@ const DATA = {
   {
    "date": "2026-12-02",
    "program": "Reformer"
+  },
+  {
+   "date": "2026-12-26",
+   "program": "Program 3"
   }
  ],
  "missedSessions": [
@@ -66023,7 +66123,7 @@ const DATA = {
      "reps": "5 min",
      "load": "-",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "WARM-UP",
@@ -66032,25 +66132,25 @@ const DATA = {
      "reps": "1 min x 4",
      "load": "-",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "WARM-UP",
      "ex": "Cable internal rotation",
      "sets": "3",
      "reps": "10 e/s",
-     "load": "6.25 kg",
+     "load": "8.5 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "WARM-UP",
      "ex": "Cable external rotation",
      "sets": "3",
      "reps": "10 e/s",
-     "load": "6.25 kg",
+     "load": "8.5 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "WARM-UP",
@@ -66059,7 +66159,7 @@ const DATA = {
      "reps": "60 seconds",
      "load": "Bodyweight",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "WARM-UP",
@@ -66068,7 +66168,7 @@ const DATA = {
      "reps": "15",
      "load": "Blue band",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "WARM-UP",
@@ -66077,7 +66177,7 @@ const DATA = {
      "reps": "5 min",
      "load": "Level 5-10",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
@@ -66086,7 +66186,7 @@ const DATA = {
      "reps": "10",
      "load": "55 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
@@ -66095,7 +66195,7 @@ const DATA = {
      "reps": "12",
      "load": "17.5 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
@@ -66104,25 +66204,25 @@ const DATA = {
      "reps": "4 laps",
      "load": "140 kg on sled",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
      "ex": "Farmers carry",
      "sets": "3",
      "reps": "4 laps",
-     "load": "30 kg / arm",
+     "load": "32.5 kg / arm",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
      "ex": "Landmine press",
      "sets": "3",
      "reps": "8 e/s",
-     "load": "15 kg",
+     "load": "17.5 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
@@ -66131,7 +66231,7 @@ const DATA = {
      "reps": "10",
      "load": "65 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
@@ -66140,7 +66240,7 @@ const DATA = {
      "reps": "12",
      "load": "12.5 kg each hand",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
@@ -66149,25 +66249,25 @@ const DATA = {
      "reps": "10",
      "load": "4 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
      "ex": "Pallof press rotation",
      "sets": "3",
      "reps": "10 e/s",
-     "load": "6.25 kg",
+     "load": "8.75 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "MAIN SET",
      "ex": "Pallof press marching",
      "sets": "3",
      "reps": "10 e/s",
-     "load": "6.25 kg",
+     "load": "8.75 kg",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     },
     {
      "section": "COOL-DOWN",
@@ -66176,7 +66276,7 @@ const DATA = {
      "reps": "1 min x 4",
      "load": "-",
      "workout": "W3",
-     "status": "Scheduled"
+     "status": "Done"
     }
    ]
   }
@@ -66188,7 +66288,7 @@ const DATA = {
   "Reformer": "16:30"
  },
  "tonnage": {
-  "total": 377007,
+  "total": 388011,
   "sessions": [
    [
     "2026-09-07",
@@ -66511,6 +66611,13 @@ const DATA = {
     8970,
     8970,
     0
+   ],
+   [
+    "2026-12-26",
+    "W3",
+    11004,
+    8160,
+    2844
    ]
   ],
   "byWorkout": {
@@ -66636,6 +66743,10 @@ const DATA = {
     [
      "2026-12-18",
      9804
+    ],
+    [
+     "2026-12-26",
+     11004
     ]
    ],
    "W2": [
