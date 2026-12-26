@@ -1767,7 +1767,14 @@ function viewBody(app){
   [["Heart",["rhr","whr","recovery","hrv","bp_sys"]],
    ["Fitness",["vo2"]],
    ["Body",["weight","fat","lean"]],
-   ["Every day",["sleep","steps","protein","kcal","spo2","resp"]]].forEach(function(g){
+   /* The night markers sit together: they are measured by the same watch over
+      the same hours and they move together. Christmas night 2026 showed why,
+      raising the wrist temperature to the second highest of 94 readings while
+      REM fell and breathing rate rose. Wrist temperature and breathing
+      disturbances were in the health store with 94 and 93 nights of history
+      and reached no page at all until 26 Dec 2026. */
+   ["Sleep",["sleep","temp","breath","resp"]],
+   ["Every day",["steps","protein","kcal","spo2"]]].forEach(function(g){
     var keys=g[1].filter(function(k){ return V[k]; });
     if(!keys.length) return;
     defs.push({ key:"g"+g[0], label:g[0], build:function(){
