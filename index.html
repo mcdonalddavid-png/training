@@ -1,0 +1,3577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Training</title>
+<meta name="build" content="dc85898764">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="theme-color" content="#000000">
+<style>
+:root{
+  /* iOS dark system colours. Human Interface Guidelines, Color.
+     Secondary and tertiary text are white at an opacity, not a grey. */
+  --bg:#000000; --card:#1C1C1E; --card2:#2C2C2E; --line:#38383A;
+  --fg:#FFFFFF;
+  --sec:rgba(235,235,245,.60);     /* secondaryLabel */
+  --dim:rgba(235,235,245,.30);     /* tertiaryLabel  */
+  --quat:rgba(235,235,245,.18);    /* quaternaryLabel */
+  /* Apple's own Fitness ring palette, plus system colours for the rest. */
+  --tint:#92E82A;                  /* Fitness' Exercise green: tab bar, controls */
+  --ring:#92E82A;                  /* the week ring at the top of Today */
+  --w1:#FA114F;                    /* Move    */
+  --w2:#FF9F0A;                    /* systemOrange dark */
+  --w3:#5E5CE6;                    /* systemIndigo dark */
+  --wr:#92E82A;                    /* Exercise */
+  --good:#30D158;                  /* systemGreen dark */
+  --warn:#FF9F0A;
+  --tab-bg:rgba(20,20,22,.78);
+
+  /* Type. iOS text styles at the default size: point size / leading.
+     Caption2 11/13, Caption1 12/16, Footnote 13/18, Subhead 15/20,
+     Callout 16/21, Body and Headline 17/22, Title3 20/25, Title2 22/28,
+     Title1 28/34, LargeTitle 34/41. Nothing else is a text size. */
+  --t-caption2:11px; --lh-caption2:13px; --tr-caption2:.006em;
+  --t-caption1:12px; --lh-caption1:16px; --tr-caption1:0;
+  --t-footnote:13px; --lh-footnote:18px; --tr-footnote:-.006em;
+  --t-subhead:15px;  --lh-subhead:20px;  --tr-subhead:-.015em;
+  --t-callout:16px;  --lh-callout:21px;  --tr-callout:-.019em;
+  --t-body:17px;     --lh-body:22px;     --tr-body:-.025em;
+  --t-title3:20px;   --lh-title3:25px;   --tr-title3:-.023em;
+  --t-title2:22px;   --lh-title2:28px;   --tr-title2:-.021em;
+  --t-title1:28px;   --lh-title1:34px;   --tr-title1:-.023em;
+  --t-large:34px;    --lh-large:41px;    --tr-large:-.026em;
+  /* Metric numerals, the one documented exception to the ramp. */
+  --t-metric:44px; --t-metric-lg:56px;
+
+  /* Corner radii. Five values, used consistently. */
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:22px; --r-pill:999px;
+
+  /* 4pt spacing grid. */
+  --font-sys:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  --font-rnd:-apple-system,"SF Pro Rounded",system-ui,sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+}
+/* Dark always. This is the Fitness look David approved from the mockup; letting
+   it follow the phone meant a light phone got a page that looked nothing like it. */
+html{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:400 16px/1.45 -apple-system,"SF Pro Text",system-ui,"Segoe UI",sans-serif;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px;
+  padding-top:env(safe-area-inset-top)}
+.rnd{font-family:var(--font-rnd);
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:800}
+h1{font-size:var(--t-large);line-height:var(--lh-large);margin:20px 0 1px;letter-spacing:-.032em;font-weight:700}
+.kick{color:var(--sec);font-size:15px;margin-bottom:15px}
+.lbl{font-size:13px;font-weight:700;color:var(--sec);text-transform:uppercase;
+  letter-spacing:.055em;margin:20px 4px 8px}
+
+/* cards */
+.card{background:var(--card);border-radius:var(--r-xl);padding:16px;margin-bottom:12px;
+  position:relative;overflow:hidden}
+.card.glow::before{content:"";position:absolute;inset:-46% -16% auto -16%;height:200px;
+  background:radial-gradient(58% 70% at 50% 0,var(--g),transparent 72%);
+  opacity:.5;pointer-events:none}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:9px;position:relative}
+.ch b{font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto}
+.ch .r{margin-left:auto;color:var(--sec);font-size:13px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.hero{font-size:var(--t-large);line-height:1.04;margin:1px 0 2px;position:relative}
+.hero small{font-size:17px;font-weight:600;color:inherit;opacity:.85;margin-left:6px;letter-spacing:0}
+.sub{color:var(--sec);font-size:15px;position:relative;line-height:1.42}
+.bars{display:flex;gap:6px;align-items:flex-end;height:96px;padding:12px 16px 0}
+.barcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+  align-items:center;height:100%;position:relative}
+.barfill{width:100%;border-radius:10px 10px 0 0;min-height:2px;opacity:.85}
+.barlab{font-size:11px;line-height:13px;color:var(--sec);margin-top:4px}
+.barn{position:absolute;top:-15px;font-size:11px;line-height:13px;color:var(--sec)}
+/* eating phase */
+.phline{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:12px 16px;
+  background:var(--card);border:0;border-radius:var(--r-lg);margin-bottom:12px;color:inherit;
+  font:inherit;text-align:left;cursor:pointer}
+.phline .n{flex:1;min-width:0;font-size:15px;font-weight:600}
+.phline .s{font-size:13px;color:var(--sec)}
+.phcard{display:block;width:100%;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.phsteps{display:flex;gap:4px;margin-top:16px;position:relative}
+.phsteps i{flex:1;height:8px;border-radius:var(--r-pill);background:var(--card2)}
+.phends{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;line-height:16px;
+  color:var(--sec);position:relative}
+.phwt{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:12px;
+  border-top:.5px solid var(--line);position:relative}
+.phwt .m{flex:1;min-width:0}
+.phwt .n{font-size:15px;font-weight:600}
+.phwt .s{font-size:13px;color:var(--sec);margin-top:1px}
+.phwt .v{font-size:22px;white-space:nowrap}
+.sides{display:flex;gap:16px}
+.sides>div{flex:1;min-width:0}
+.sides .n{font-size:15px;font-weight:600}
+.phkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.phkey div{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--sec)}
+.phcut{display:flex;align-items:center;gap:8px;padding:8px 16px;border-top:.5px solid var(--line);
+  font-size:13px;line-height:18px;font-weight:600}
+.note{color:var(--dim);font-size:12px;line-height:1.52;margin-top:9px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;position:relative}
+.grid .v{font-size:22px;line-height:1}
+.grid .l{color:var(--sec);font-size:12px;margin-top:3px;line-height:1.25}
+
+/* rows */
+.rows{background:var(--card);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:11px;width:100%;padding:12px 16px;background:none;
+  border:0;border-top:.5px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row:first-child{border-top:0}
+.row:active{background:var(--card2)}
+.row.flat{cursor:default}
+.row .m{flex:1;min-width:0}
+.pdfrow{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:11px 0;background:none;
+  border:0;border-top:.5px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pdfrow:first-child{border-top:0}
+.pdfrow .m{flex:1;min-width:0}
+.pdfrow .n{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.pdfrow .s{font-size:13px;color:var(--sec);margin-top:1px}
+.pdfic{flex:0 0 auto;color:#0A84FF;line-height:0}
+.row .n{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.row .s{font-size:13px;color:var(--sec);margin-top:1px}
+.row .s.two{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:0}
+.row .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.chev{flex:0 0 auto;color:var(--dim);font-size:20px;line-height:1;margin-left:2px}
+.pill{font-size:11px;font-weight:700;padding:4px 8px;border-radius:var(--r-sm);
+  background:var(--card2);color:var(--sec);flex:0 0 auto}
+.pill.warn{background:rgba(255,159,10,.17);color:var(--warn)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.sp{flex:0 0 68px;width:68px}
+
+/* zones */
+.zr{display:flex;align-items:center;gap:10px;padding:4px 0}
+.zn{flex:0 0 2em;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.zb{flex:1;height:7px;border-radius:var(--r-pill);background:var(--card2);overflow:hidden}
+.zb i{display:block;height:100%;border-radius:var(--r-pill);transform-origin:left;
+  animation:grow .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.zv{flex:0 0 4.3em;text-align:right;color:var(--sec);font-size:12px;font-variant-numeric:tabular-nums}
+
+/* vitals rows */
+.vr{display:flex;align-items:center;gap:11px;padding:11px 0;min-height:55px;box-sizing:border-box;border-top:.5px solid var(--line);
+  width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;
+  font:inherit;text-align:left;cursor:pointer}
+.vr:first-of-type{border-top:0;padding-top:4px}
+.vl{flex:1;min-width:0}
+.vl b{display:block;font-size:15px;font-weight:600}
+.vl em{font-style:normal;font-weight:700;font-size:12px}
+/* The reading count and the latest value are context, not the headline:
+   caption size, secondary colour. Without this rule they inherited body
+   text and competed with the measure's own name. */
+.vl .s{font-size:12px;line-height:16px;color:var(--sec);margin-top:2px}
+.vv{flex:0 0 auto;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;
+  font-family:var(--font-rnd);text-align:right;min-width:3.2em}
+.vv small{display:block;font-size:11px;color:var(--sec);font-weight:500}
+
+/* awards */
+.badges{display:flex;gap:11px;overflow-x:auto;padding:3px 0 2px;scrollbar-width:none;
+  margin:0 -17px;padding-left:16px;padding-right:17px;scroll-snap-type:x proximity}
+.badges::-webkit-scrollbar{display:none}
+.bg{flex:0 0 auto;width:90px;text-align:center;scroll-snap-align:start}
+.bg button{background:none;border:0;padding:0;cursor:pointer;width:100%;color:inherit;font:inherit}
+.bg .ring{width:72px;height:72px;margin:0 auto 7px;border-radius:50%;display:grid;
+  place-items:center;font-size:17px;font-weight:800;color:#fff;position:relative;
+  overflow:hidden;isolation:isolate;
+  font-family:var(--font-rnd);
+  box-shadow:0 10px 22px -10px var(--sh,#000), inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -8px 14px -8px rgba(0,0,0,.5);
+  transition:transform .32s cubic-bezier(.34,1.45,.5,1)}
+.bg .ring>span{position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bg .ring::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;
+  background:radial-gradient(60% 45% at 32% 22%,rgba(255,255,255,.55),transparent 62%)}
+.bg .ring::after{content:"";position:absolute;inset:-45%;z-index:1;
+  background:conic-gradient(from 0turn,transparent 0 62%,rgba(255,255,255,.60) 72%,
+    rgba(255,255,255,0) 82%);
+  animation:sheen 4.2s linear infinite}
+.bg button:active .ring{transform:scale(.93)}
+@keyframes sheen{to{transform:rotate(1turn)}}
+.awardbig{width:188px;height:188px;margin:6px auto 16px;position:relative;
+  transform-style:preserve-3d;
+  animation:spinin 2.9s cubic-bezier(.33,0,.2,1) both}
+/* The face carries ONLY the 3D transform and backface-visibility. Clipping and
+   blending live on an inner layer, because overflow:hidden or isolation on the
+   face itself flattens the 3D and shows a mirrored front instead of the back. */
+.face{position:absolute;inset:0;border-radius:50%;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:translateZ(.6px);
+  box-shadow:0 26px 52px -22px var(--sh,#000), inset 0 2px 0 rgba(255,255,255,.5),
+             inset 0 -18px 30px -16px rgba(0,0,0,.55)}
+.face.rev{transform:rotateY(180deg) translateZ(.6px)}
+.facein{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  place-items:center;color:inherit;
+  font-family:var(--font-rnd);font-weight:800;
+  font-size:44px;letter-spacing:-.03em}
+.facein>span{position:relative;z-index:2;text-align:center;line-height:1;
+  text-shadow:0 2px 6px rgba(0,0,0,.32)}
+.facein>span small{display:block;font-size:16px;font-weight:700;opacity:.85;margin-top:4px}
+.facein::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;
+  background:radial-gradient(58% 42% at 32% 20%,rgba(255,255,255,.6),transparent 60%)}
+.facein::after{content:"";position:absolute;inset:-45%;z-index:1;
+  background:conic-gradient(from 0turn,transparent 0 60%,rgba(255,255,255,.62) 71%,
+    rgba(255,255,255,0) 82%);animation:sheen 5.2s linear infinite}
+.facein svg{position:relative;z-index:2;width:118px;height:118px}
+/* Transform ONLY. Animating opacity here would drop the element below opacity 1,
+   which forces preserve-3d to flatten and shows a mirrored front instead of the
+   back of the medal. The fade lives on the stage instead. */
+/* Timed so the reverse is actually readable: it arrives face on at 48%, holds
+   still for about half a second, then turns to the front. */
+/* -540 and -180 both show the reverse; -360 and 0 show the face. So: come in on
+   the reverse, hold it still and full size through the middle, then turn to the
+   number and stop there. */
+@keyframes spinin{
+  0%  {transform:rotateY(-540deg) scale(.36)}
+  30% {transform:rotateY(-300deg) scale(.82)}
+  48% {transform:rotateY(-180deg) scale(1)}
+  70% {transform:rotateY(-180deg) scale(1)}
+  100%{transform:rotateY(0deg) scale(1)}}
+@keyframes stagein{from{opacity:0}to{opacity:1}}
+.awardstage{perspective:900px;perspective-origin:50% 42%;
+  animation:stagein .34s ease-out both}
+.awardlate{animation:latein .52s cubic-bezier(.22,1,.36,1) both;animation-delay:2.1s}
+@keyframes latein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .bg .ring::after,.facein::after{animation:none}
+  .awardbig,.awardlate,.awardstage{animation:none}
+}
+.bg .n{font-size:11px;color:var(--sec);line-height:1.28}
+
+/* flags */
+.fig svg{display:block;width:100%;max-height:350px;margin-top:12px}
+.fig text{fill:var(--sec);font-size:12px;text-anchor:middle}
+.mus{cursor:pointer;stroke:var(--card);stroke-width:1.5}
+.mus.on{stroke:var(--fg);stroke-width:2.5}
+.fkey{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:12px;
+ color:var(--sec);margin:8px 0}
+.fkey i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.nt{display:block;width:100%;min-height:44px;text-align:left;background:none;border:0;
+ padding:8px 0;color:var(--fg);font:inherit}
+.nt+.nt{border-top:.5px solid var(--line)}
+.nh{font-size:13px;font-weight:600;color:var(--sec)}
+.np{color:var(--warn);margin-left:8px}
+.nx{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.flag{display:flex;gap:11px;align-items:flex-start}
+.flag .i{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,159,10,.18);
+  display:grid;place-items:center;color:var(--warn);font-weight:800;font-size:15px}
+.flag p{margin:0;font-size:13px;line-height:1.45;color:var(--sec)}
+.flag b{color:var(--fg)}
+
+/* up next */
+.up{display:flex;align-items:center;gap:13px;width:100%;padding:0;background:none;border:0;
+  color:inherit;font:inherit;text-align:left;cursor:pointer}
+.when{flex:0 0 auto;text-align:center;background:var(--card2);border-radius:var(--r-md);padding:8px 12px;
+  min-width:62px}
+.when b{display:block;font-size:20px;line-height:1.1;font-weight:800}
+.when span{font-size:11px;color:var(--sec)}
+
+/* segmented */
+.showall{display:block;width:100%;margin:10px 0 2px;padding:16px 12px;min-height:44px;border:0;
+  border-radius:var(--r-md);background:var(--card2);color:var(--fg);
+  font:600 15px/1 var(--font-sys);-webkit-tap-highlight-color:transparent}
+.showall:active{transform:scale(.985)}
+.seg{display:flex;background:var(--card2);border-radius:var(--r-md);padding:4px;margin-bottom:13px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--sec);font:600 13px/1 var(--font-sys);
+  min-height:44px;padding:8px 4px;border-radius:var(--r-sm);cursor:pointer;transition:color .2s}
+.seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.28)}
+
+/* search */
+.search{width:100%;border:0;background:var(--card);color:var(--fg);border-radius:var(--r-md);
+  padding:12px 16px;font:400 15px/1 var(--font-sys);margin-bottom:12px}
+.search::placeholder{color:var(--dim)}
+
+/* scrub readout */
+.readout{position:absolute;top:8px;right:14px;text-align:right;pointer-events:none;
+  opacity:0;transition:opacity .15s}
+.readout.on{opacity:1}
+.readout b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;
+  font-family:var(--font-rnd);line-height:1.1}
+.readout span{font-size:11px;color:var(--sec)}
+.chartbox{position:relative;margin-top:12px;touch-action:pan-y}
+
+/* back: round 44px glass, SF Symbol style chevron, never a typed character
+   and never a blue text link (David's style guide is explicit about both) */
+.backwrap{padding:14px 0 6px}
+.back{width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  background:rgba(58,58,62,.62);
+  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+  border:.5px solid rgba(255,255,255,.17);
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.22);
+  color:var(--fg);padding:0;
+  transition:transform .22s cubic-bezier(.34,1.45,.5,1), background .2s}
+.back:active{transform:scale(.92);background:rgba(72,72,78,.72)}
+.back svg{width:11px;height:19px;display:block}
+
+/* work done: two visualisations */
+.vizrow{display:flex;gap:4px;background:var(--card2);border-radius:var(--r-sm);padding:4px;
+  margin-left:auto}
+.vizrow button{position:relative;border:0;background:none;color:var(--sec);
+  font:700 11px/1 var(--font-sys);padding:8px 12px;border-radius:var(--r-sm);cursor:pointer;
+  transition:transform .2s cubic-bezier(.34,1.5,.5,1), color .2s, background .2s}
+/* It lives in a card header, so it cannot be 44px tall without wrecking the
+   layout. Extend the touch area instead, which is what iOS does. */
+.vizrow button::after{content:"";position:absolute;left:0;right:0;
+  top:50%;transform:translateY(-50%);height:44px}
+.vizrow button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.vizrow button:active{transform:scale(.9)}
+.vizbody{animation:vizin .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes vizin{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+.ringgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 6px;margin-top:12px}
+.rg{text-align:center}
+.rg svg{width:78px;height:78px;margin:0 auto}
+.rg .nm{font-size:11px;color:var(--sec);line-height:1.25;margin-top:5px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rg .pc{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;
+  font-family:var(--font-rnd)}
+@media (prefers-reduced-motion: reduce){ .vizbody{animation:none} }
+
+/* edit sheet */
+.editbtn{display:block;width:100%;margin:16px 0 6px;padding:16px 12px;min-height:44px;border:0;border-radius:var(--r-md);
+  background:var(--card);color:var(--tint);font:600 15px/1 var(--font-sys);cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;
+  animation:fade .25s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:82vh;display:flex;flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom);animation:up .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet header{display:flex;align-items:center;padding:16px 16px 12px;
+  border-bottom:.5px solid var(--line)}
+.sheet header b{flex:1;text-align:center;font-size:16px;font-weight:700}
+.sheet header button{background:none;border:0;font:600 16px/1 var(--font-sys);cursor:pointer;
+  padding:4px 4px}
+.sheet .reset{color:#FF453A}
+.sheet .done{color:var(--tint)}
+.sheet .body{overflow:auto;padding:8px 16px 20px;-webkit-overflow-scrolling:touch}
+.erow{display:flex;align-items:center;gap:11px;background:var(--card2);border-radius:var(--r-md);
+  padding:12px 12px;margin-bottom:8px;touch-action:pan-y}
+.erow.lift{box-shadow:0 12px 26px -10px rgba(0,0,0,.8);transform:scale(1.02);z-index:2;
+  position:relative}
+.erow.off{opacity:.45}
+.erow .tog{background:none;border:0;padding:0;cursor:pointer;font-size:22px;line-height:1;
+  flex:0 0 auto}
+.erow .nm{flex:1;font-size:15px;font-weight:600}
+.erow .grip{flex:0 0 auto;cursor:grab;touch-action:none;padding:4px 4px;color:var(--sec)}
+.erow .grip svg{width:19px;height:15px}
+.ehint{color:var(--dim);font-size:12px;margin:4px 4px 12px;line-height:1.5}
+
+/* tabs */
+/* A floating glass capsule, inset from the edges, with a pill that slides to the
+   selected tab. Apple's bar does not touch the screen edges and every tab springs
+   slightly under the finger. */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(10px + env(safe-area-inset-bottom));
+  width:min(calc(100% - 24px), 420px);
+  background:rgba(32,32,36,.72);
+  backdrop-filter:saturate(200%) blur(30px);-webkit-backdrop-filter:saturate(200%) blur(30px);
+  border:.5px solid rgba(255,255,255,.14);border-radius:var(--r-pill);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.12);
+  display:flex;padding:8px 8px;z-index:20;isolation:isolate}
+.tabs .pill{position:absolute;top:6px;bottom:6px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.10);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.22);
+  transition:transform .42s cubic-bezier(.34,1.3,.5,1), width .42s cubic-bezier(.34,1.3,.5,1);
+  pointer-events:none;z-index:0;left:0}
+.tabs button{flex:1;background:none;border:0;color:var(--sec);font:600 11px/1.25 var(--font-sys);
+  letter-spacing:.005em;cursor:pointer;padding:4px 0 4px;position:relative;z-index:1;
+  transition:transform .24s cubic-bezier(.34,1.5,.5,1), color .22s}
+.tabs button:active{transform:scale(.86)}
+.tabs button.on{color:var(--tint)}
+.tabs svg{width:23px;height:23px;margin:0 auto 3px;display:block;
+  transition:transform .32s cubic-bezier(.34,1.5,.5,1)}
+.tabs button.on svg{transform:scale(1.1)}
+@media (prefers-reduced-motion: reduce){
+  .tabs .pill,.tabs button,.tabs svg{transition:none}
+}
+.view{animation:in .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--sec);font-size:15px;padding:26px 8px;line-height:1.5}
+@media (prefers-reduced-motion: reduce){
+  .view,.zb i{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div></div>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<script src="data.js?v=fc2cc02a5b"></script>
+<script>
+"use strict";
+/* ------------------------------------------------------------------ data */
+var D = DATA;
+/* Fitness palette, mapped onto the four workouts. The stable workout id is
+   what carries the colour, so a renumbering never recolours the history. */
+var PAL = { p1:"#FA114F", p2:"#FF9F0A", p3:"#5E5CE6", rf:"#92E82A",
+            W1:"#FA114F", W2:"#FF9F0A", W3:"#5E5CE6", WR:"#92E82A" };
+var PROG2W = { "Program 1":"W1", "Program 2":"W2", "Program 3":"W3", "Reformer":"WR" };
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var ZONE = [["Z1",.50,.60,"#5E5CE6"],["Z2",.60,.70,"#40C8E0"],["Z3",.70,.80,"#92E82A"],
+            ["Z4",.80,.90,"#FF9F0A"],["Z5",.90,1.3,"#FA114F"]];
+
+function d(s){ var p=String(s).slice(0,10).split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+function fmt(s){ var x=d(s); return x.getDate()+" "+MON[x.getMonth()]; }
+/* Over a span that crosses a year, "13 Aug" to "22 Dec" reads as four months
+   when it is sixteen. Add the year to both ends when the span needs it. */
+function fmtSpan(a, b){
+  var A=d(a), B=d(b), cross = A.getFullYear()!==B.getFullYear();
+  var yr=function(x){ return cross ? (" "+String(x.getFullYear()).slice(2)) : ""; };
+  return [A.getDate()+" "+MON[A.getMonth()]+yr(A),
+          B.getDate()+" "+MON[B.getMonth()]+yr(B)];
+}
+function fmtY(s){ var x=d(s); return x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear(); }
+function fmtFull(s){ var x=d(s); return DAY[x.getDay()]+" "+x.getDate()+" "+MON[x.getMonth()]; }
+function num(n){ return Math.round(n*10)/10; }
+function axis(n){
+  var a=Math.abs(n);
+  return a<10 ? Math.round(n*100)/100 : (a<100 ? Math.round(n*10)/10 : Math.round(n));
+}
+/* A band or spring named in a load reads better in its own colour. Values are
+   chosen to stay legible on the dark ground; black is left in the normal text
+   colour because it is the background. */
+var BANDCOL = { blue:"#0A84FF", yellow:"#FFD60A", red:"#FF453A", green:"#30D158",
+                orange:"#FF9F0A", purple:"#BF5AF2", pink:"#FF6482", grey:"#AEAEB2",
+                gray:"#AEAEB2", white:"#F2F2F7", black:null, teal:"#40C8E0" };
+function colourWords(txt){
+  if(txt == null) return "";
+  return String(txt).replace(/[A-Za-z]+/g, function(w){
+    var c = BANDCOL[w.toLowerCase()];
+    return c ? '<span style="color:'+c+';font-weight:700">'+esc(w)+'</span>' : esc(w);
+  });
+}
+var BANDRE = new RegExp("\\b(" + Object.keys(BANDCOL).join("|") + ")\\b", "i");
+function loadCell(txt, fallback){
+  var v = el("div","v");
+  /* The reformer writes its springs as "Yellow + red" with no word spring in it,
+     so look for the colour itself rather than for the equipment noun. */
+  if(BANDRE.test(String(txt||""))){
+    v.innerHTML = colourWords(txt);
+  } else {
+    v.textContent = txt;
+    if(fallback) v.style.color = fallback;
+  }
+  return v;
+}
+function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function el(tag,cls,txt){ var e=document.createElement(tag);
+  if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function pshort(p){ var n=String(p||"").split(" - ")[0].trim();
+  return n.indexOf("Reformer")===0 ? "Reformer" : n; }
+function wid(p){ return PROG2W[pshort(p)] || "W1"; }
+/* The programme NUMBER moved in November, the workout did not. Always colour and
+   group by the stable workout id recorded against the session, so an exercise
+   that never changed workout never changes colour halfway down its history. */
+function widAt(date, prog){
+  var day=(D.sessionWork||{})[date];
+  if(day && day[prog] && day[prog].length && day[prog][0].workout) return day[prog][0].workout;
+  if(day){ for(var k in day){ if(pshort(k)===pshort(prog) && day[k].length && day[k][0].workout)
+    return day[k][0].workout; } }
+  return wid(prog);
+}
+function colFor(p, date){ return PAL[date ? widAt(date,p) : wid(p)] || "#8E8E93"; }
+var TODAY = new Date();
+Object.keys(D.vitals||{}).forEach(function(k){
+  if(D.vitals[k].hand) D.vitals[k].series.hand=true; });
+
+/* ------------------------------------------------------------------ state */
+var state = { tab:"today", stack:[], seg:"p1", q:"", range:"all",
+              /* Body section windows, keyed by section name. Default a
+                 month: that is what "lately" means when David tells an
+                 EP where a number sits. */
+              bodyRange:{} };
+/* Each opened page remembers how far down the page behind it was, so Back
+   lands on the row that was tapped and not at the top. David, 31 Dec 2026. */
+function go(view){ view.y=window.scrollY; state.stack.push(view);
+  window.scrollTo(0,0); render(); }
+function back(){ var was=state.stack.pop(); render();
+  window.scrollTo(0,(was && was.y)||0); }
+function setTab(t){ state.tab=t; state.stack=[]; window.scrollTo(0,0); render(); }
+
+/* -------------------------------------------------------- eating phase */
+/* Deficit, maintenance or surplus, as David and S.P. set it, never worked
+   out from the scale. phases.py holds the dates. David, 31 Dec 2026. */
+var PHCOL={deficit:"#5E5CE6", maintenance:"#98989D", surplus:"#40C8E0"};
+function phases(){ return D.phases||[]; }
+function phaseNow(){ var p=phases(); return p[p.length-1]||null; }
+function phaseAt(date){ var r=null;
+  phases().forEach(function(p){ if(p.from<=date) r=p; }); return r; }
+function phaseKey(pts){
+  if(!pts || pts.length<2) return null;
+  var a=pts[0][0], b=pts[pts.length-1][0], k=el("div","phkey"), seen={};
+  phases().forEach(function(p,i){
+    var nx=phases()[i+1];
+    if(p.from>b || (nx && nx.from<=a) || seen[p.name]) return;
+    seen[p.name]=1;
+    var t=el("div"), q=el("span","dot"); q.style.background=PHCOL[p.kind];
+    t.appendChild(q); t.appendChild(document.createTextNode(p.name)); k.appendChild(t);
+  });
+  return k.childNodes.length ? k : null;
+}
+/* His weight beside the phase. Three weigh-ins against three, because one
+   morning moves by a kilogram on its own, and nothing is said for the first
+   three weeks: he responds slowly, and that is his own reading of himself. */
+function phaseWeight(){
+  var ph=phaseNow(), v=(D.vitals||{}).weight;
+  if(!ph || !v) return null;
+  function shift(n){ var x=d(ph.from); x.setDate(x.getDate()+n); return isoDay(x); }
+  var lo=shift(-3), hi=shift(3), ready=shift(21);
+  var start=v.series.filter(function(p){ return p[0]>=lo && p[0]<=hi; });
+  var since=v.series.filter(function(p){ return p[0]>hi; });
+  var now=since.slice(-3);
+  if(!start.length) return {word:"No weigh-in from the week it began",
+    why:"So there is nothing to measure from"};
+  if(now.length<3 || now[2][0]<ready) return {word:"Too early to read the scale",
+    why:"Needs three weeks and three weigh-ins"};
+  var old=new Date(TODAY); old.setDate(old.getDate()-14);
+  if(now[2][0]<isoDay(old)) return {word:"No weigh-in for two weeks",
+    why:"Last one was "+fmtY(now[2][0])};
+  var dd=Math.round((avgOf(now)-avgOf(start))*10)/10;
+  return { kg:dd, word: Math.abs(dd)<0.3 ? "Weight is holding steady"
+    : "Weight is "+(Math.abs(dd)<1?"edging ":"")+(dd>0?"up":"down") };
+}
+function openPhase(){
+  state.bodyRange=state.bodyRange||{}; state.bodyRange.v_weight="all";
+  go({v:"vital",id:"weight"});
+}
+function phaseCard(){
+  var ph=phaseNow(); if(!ph) return null;
+  var col=PHCOL[ph.kind], c=el("button","card glow phcard");
+  c.style.setProperty("--g", col+"4D");
+  cardHead(c,col,"Phase","set with S.P.");
+  var h=el("div","hero rnd",ph.name); h.style.color=col; c.appendChild(h);
+  var wk=Math.max(1, Math.floor((TODAY-d(ph.from))/6048e5)+1);
+  c.appendChild(el("div","sub","Since "+fmtY(ph.from)+", week "+wk));
+  var b=el("div","phsteps");
+  for(var i=0;i<5;i++){ var g=el("i"); if(i===ph.step) g.style.background=col; b.appendChild(g); }
+  c.appendChild(b);
+  var e=el("div","phends");
+  ["Large deficit","Maintenance","Large surplus"].forEach(function(t){
+    e.appendChild(el("span",null,t)); });
+  c.appendChild(e);
+  var w=phaseWeight();
+  if(w){
+    var r=el("div","phwt"), m=el("div","m");
+    m.appendChild(el("div","n",w.word));
+    m.appendChild(el("div","s", w.why ? w.why
+      : "My last 3 weigh-ins against the week it began"));
+    r.appendChild(m);
+    if(w.kg!=null){ var v=el("div","v rnd",(w.kg>0?"+":w.kg<0?"\u2212":"")+
+      Math.abs(w.kg).toFixed(1)+" kg"); v.style.color=col; r.appendChild(v); }
+    c.appendChild(r);
+  }
+  c.onclick=openPhase;
+  return c;
+}
+function phaseLine(){
+  var ph=phaseNow(); if(!ph) return null;
+  var r=el("button","phline"), dt=el("span","dot"); dt.style.background=PHCOL[ph.kind];
+  r.appendChild(dt); r.appendChild(el("div","n",ph.name));
+  r.appendChild(el("div","s","since "+fmt(ph.from)));
+  r.appendChild(el("span","chev","\u203A"));
+  r.onclick=openPhase;
+  return r;
+}
+
+/* -------------------------------------------------------------- charting */
+/* One scrubbable chart engine. Every chart in the app goes through it, so
+   dragging behaves identically on loads, heart rate and vitals. */
+function scoresOf(n){
+  return (n.score||[]).map(function(k){ return (D.vitals||{})[k]; })
+    .filter(function(v){ return v && v.latest; }); }
+function chart(opts){
+  var pts = opts.points || [];
+  var box = el("div","chartbox");
+  if(pts.length < 2){
+    box.appendChild(el("div","empty","Not enough readings yet."));
+    return box;
+  }
+  var W = 340, H = opts.height || 110, PL = 2, PR = opts.pad===false?2:30, PT = 10, PB = 16;
+  var xs = pts.map(function(p){ return opts.numericX ? p[0] : d(p[0]).getTime(); });
+  var ys = pts.map(function(p){ return p[1]; });
+  var x0 = xs[0], x1 = xs[xs.length-1], d0 = x0, d1 = x1;
+  /* Days left out at either end still belong to the window. */
+  var ends = [opts.numericX?null:pts[0][0], opts.numericX?null:pts[pts.length-1][0]];
+  (opts.ghosts||[]).concat(opts.secondColor?opts.second:[]).forEach(function(p){ var t=d(p[0]).getTime();
+    if(t<x0){ x0=t; ends[0]=p[0]; } if(t>x1){ x1=t; ends[1]=p[0]; } });
+  var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+  if(opts.second) opts.second.forEach(function(p){
+    lo=Math.min(lo,p[1]); hi=Math.max(hi,p[1]); });
+  if(opts.floor != null) lo = Math.min(lo, opts.floor);
+  if(opts.ceil != null) hi = Math.max(hi, opts.ceil);
+  var pad = (hi-lo)*.16 || 1; lo -= pad; hi += pad;
+  function X(v){ return PL + (x1===x0?0:(v-x0)/(x1-x0))*(W-PL-PR); }
+  function Y(v){ return PT + (1-(v-lo)/(hi-lo))*(H-PT-PB); }
+
+  var id = "g"+Math.random().toString(36).slice(2,8);
+  var path = "";
+  if(opts.step){
+    path = "M"+num(X(xs[0]))+" "+num(Y(ys[0]));
+    for(var i=1;i<pts.length;i++)
+      path += " L"+num(X(xs[i]))+" "+num(Y(ys[i-1]))+" L"+num(X(xs[i]))+" "+num(Y(ys[i]));
+  } else {
+    path = pts.map(function(p,i){
+      return (i?"L":"M")+num(X(xs[i]))+" "+num(Y(p[1])); }).join(" ");
+  }
+  var col = opts.color || "var(--tint)";
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opts.label||"chart")+'">';
+  if(opts.phases) phases().forEach(function(p,i){
+    var nx=phases()[i+1], a=Math.max(x0,d(p.from).getTime()),
+        b=Math.min(x1, nx ? d(nx.from).getTime() : Infinity), pc=PHCOL[p.kind];
+    if(b<=a) return;
+    s += '<rect data-phase="'+esc(p.name)+'" x="'+num(X(a))+'" y="'+PT+'" width="'+
+      num(X(b)-X(a))+'" height="'+(H-PB-PT)+'" fill="'+pc+'" fill-opacity=".2"/>';
+    if(a>x0) s += '<line x1="'+num(X(a))+'" x2="'+num(X(a))+'" y1="'+PT+'" y2="'+(H-PB)+
+      '" stroke="'+pc+'" stroke-width="1.2" stroke-dasharray="3 3"/>';
+  });
+  /* A left-out day is a grey tick on the floor of the chart, not a point: at
+     its real value it would squash every real day into the top. */
+  (opts.ghosts||[]).forEach(function(p){
+    var t=d(p[0]).getTime(); if(t<x0||t>x1) return;
+    s += '<line data-ghost="'+p[0]+'" x1="'+num(X(t))+'" x2="'+num(X(t))+'" y1="'+(H-PB-9)+
+      '" y2="'+(H-PB)+'" stroke="var(--sec)" stroke-width="2" stroke-linecap="round"/>';
+  });
+  if(opts.bands){
+    /* Karvonen, and from the session's own basis, not today's. Drawing the
+       bands off a straight percentage of max while the minutes beside them
+       were counted off the reserve above rest would put a picture and a
+       number on the same page that disagree, which is the failure this build
+       keeps finding. opts.basis carries the hrmax and rhr that session was
+       scored with; with none, fall back to the published hrmax and draw no
+       band rather than guess a resting rate. */
+    var _b = opts.basis || {};
+    var _hm = _b.hrmax || D.hrmax, _rest = _b.rhr;
+    ZONE.forEach(function(z){
+      if(_rest == null) return;
+      var _res = _hm - _rest;
+      var a=_rest + _res*z[1], b=_rest + _res*z[2];
+      var y1=Y(Math.min(b,hi-pad)), y2=Y(Math.max(a,lo+pad));
+      if(y2>y1) s += '<rect x="'+PL+'" y="'+num(y1)+'" width="'+(W-PL-PR)+'" height="'+
+        num(y2-y1)+'" fill="'+z[3]+'" fill-opacity=".10"/>';
+    });
+  }
+  s += '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+
+       '<stop offset="0" stop-color="'+col+'" stop-opacity=".34"/>'+
+       '<stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>';
+  s += '<path d="'+path+' L'+num(X(d1))+' '+(H-PB)+' L'+num(X(d0))+' '+(H-PB)+
+       ' Z" fill="'+(opts.fill===false?'none':'url(#'+id+')')+'"/>';
+  if(opts.second){
+    s += '<path d="'+opts.second.map(function(p,i){
+      return (i?"L":"M")+num(X(d(p[0]).getTime()))+" "+num(Y(p[1])); }).join(" ")+
+      '" fill="none" stroke="'+(opts.secondColor||col)+'" stroke-width="'+
+      (opts.secondColor?'2.3" class="sec2"':'1.4" opacity=".42"')+'/>';
+    if(opts.secondColor) opts.second.forEach(function(p){
+      s += '<circle cx="'+num(X(d(p[0]).getTime()))+'" cy="'+num(Y(p[1]))+'" r="2.6" fill="'+
+        opts.secondColor+'"/>'; });
+  }
+  /* A dense trace needs a thinner line. The session heart rate on Today draws
+     about 130 points across a 390px card, so at 2.3 the strokes nearly touch
+     and the whole thing reads as a solid block: Apple draws a workout's heart
+     rate thin for the same reason. A 30-point vital chart at 1.5 would look
+     weedy, so the width follows the density rather than being set once.
+     David, 26 Dec 2026: "the peak bpm graph is very chunky". */
+  var lw = opts.lineWidth || (pts.length > 90 ? 1.3
+                            : pts.length > 45 ? 1.8 : 2.3);
+  s += '<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="'+lw+'" '+
+       'stroke-linejoin="round" stroke-linecap="round"/>';
+  if(opts.dots!==false && pts.length<=40){
+    pts.forEach(function(p,i){
+      s += '<circle cx="'+num(X(xs[i]))+'" cy="'+num(Y(p[1]))+'" r="2.6" fill="'+col+'"/>'; });
+  }
+  if(opts.markPeak){
+    var k=0; for(var j=1;j<ys.length;j++) if(ys[j]>ys[k]) k=j;
+    s += '<circle cx="'+num(X(xs[k]))+'" cy="'+num(Y(ys[k]))+'" r="4" fill="#fff"/>'+
+         '<circle cx="'+num(X(xs[k]))+'" cy="'+num(Y(ys[k]))+'" r="7.5" fill="none" '+
+         'stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/>';
+  }
+  s += '<line id="'+id+'L" x1="0" y1="'+PT+'" x2="0" y2="'+(H-PB)+'" stroke="'+col+
+       '" stroke-width="1" opacity="0"/>'+
+       '<circle id="'+id+'C" cx="0" cy="0" r="4.5" fill="'+col+'" stroke="var(--card)" '+
+       'stroke-width="2" opacity="0"/>';
+  if(opts.pad!==false){
+    s += '<text x="'+(W-PR+5)+'" y="'+num(Y(hi-pad)+3.5)+'" font-size="11" '+
+         'fill="currentColor" fill-opacity=".42">'+axis(hi-pad)+'</text>'+
+         '<text x="'+(W-PR+5)+'" y="'+num(Y(lo+pad)+3.5)+'" font-size="11" '+
+         'fill="currentColor" fill-opacity=".42">'+axis(lo+pad)+'</text>';
+  }
+  s += '<text x="'+PL+'" y="'+(H-3)+'" font-size="11" fill="currentColor" fill-opacity=".42">'+
+       esc(opts.numericX ? "start" : fmtSpan(ends[0],ends[1])[0])+'</text>'+
+       '<text x="'+num(X(x1))+'" y="'+(H-3)+'" font-size="11" text-anchor="end" '+
+       'fill="currentColor" fill-opacity=".42">'+
+       esc(opts.numericX ? (x1+" min") : fmtSpan(ends[0],ends[1])[1])+'</text></svg>';
+  box.innerHTML = s;
+
+  var read = el("div","readout");
+  read.innerHTML = '<b></b><span></span>';
+  box.appendChild(read);
+  var svg = box.querySelector("svg"),
+      line = box.querySelector("#"+id+"L"), knob = box.querySelector("#"+id+"C");
+  function at(clientX){
+    var r = svg.getBoundingClientRect();
+    var vx = (clientX - r.left) / r.width * W;
+    var best = 0, bd = Infinity;
+    for(var i=0;i<pts.length;i++){
+      var dd = Math.abs(X(xs[i]) - vx);
+      if(dd < bd){ bd = dd; best = i; }
+    }
+    line.setAttribute("x1", num(X(xs[best]))); line.setAttribute("x2", num(X(xs[best])));
+    line.setAttribute("opacity",".45");
+    knob.setAttribute("cx", num(X(xs[best]))); knob.setAttribute("cy", num(Y(ys[best])));
+    knob.setAttribute("opacity","1");
+    var other = opts.secondName && opts.second.filter(function(p){ return p[0]===pts[best][0]; })[0];
+    read.querySelector("b").textContent = (opts.name ? opts.name+" " : "") + ys[best] +
+      (opts.unit ? " " + opts.unit : "") + (other ? ", "+opts.secondName.toLowerCase()+" "+other[1] : "");
+    read.querySelector("b").style.color = col;
+    read.querySelector("span").textContent =
+      opts.numericX ? (pts[best][0] + " min in") : fmtY(pts[best][0]);
+    read.classList.add("on");
+  }
+  function off(){ line.setAttribute("opacity","0"); knob.setAttribute("opacity","0");
+                  read.classList.remove("on"); }
+  box.addEventListener("pointerdown", function(e){
+    box.setPointerCapture(e.pointerId); at(e.clientX); });
+  box.addEventListener("pointermove", function(e){
+    if(e.pressure>0 || e.buttons) at(e.clientX); });
+  box.addEventListener("pointerup", off);
+  box.addEventListener("pointercancel", off);
+  box.addEventListener("pointerleave", off);
+  return box;
+}
+
+function spark(series, col, w, h){
+  w=w||68; h=h||26;
+  if(!series || series.length<2) return "";
+  var ys=series.map(function(p){return p[1];});
+  var a=Math.min.apply(null,ys), b=Math.max.apply(null,ys); if(b===a) b=a+1;
+  var p=ys.map(function(v,i){
+    return (i?"L":"M")+num(i/(ys.length-1)*(w-2)+1)+" "+num(h-2-(v-a)/(b-a)*(h-5)); }).join(" ");
+  return '<svg class="sp" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><path d="'+p+
+    '" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" '+
+    'stroke-linejoin="round"/></svg>';
+}
+
+function countUp(node, to, suffix){
+  var dur=620, t0=null, from=0;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    node.textContent = to + (suffix||""); return; }
+  function tick(ts){
+    if(!t0) t0=ts;
+    var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
+    node.textContent = Math.round(from+(to-from)*e) + (suffix||"");
+    if(k<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ------------------------------------------------------------- building */
+function srcNote(text){
+  return el("div","note", text+" Source: "+(D.source||"training database")+".");
+}
+function cardHead(c, col, title, right){
+  var h=el("div","ch");
+  var dt=el("span","dot"); dt.style.background=col; h.appendChild(dt);
+  h.appendChild(el("b",null,title));
+  if(right) h.appendChild(el("div","r",right));
+  c.appendChild(h); return h;
+}
+function stat(v, l, col){
+  var w=el("div");
+  var b=el("div","v rnd",String(v)); if(col) b.style.color=col;
+  w.appendChild(b); w.appendChild(el("div","l",l)); return w;
+}
+function statGrid(items, col){
+  var g=el("div","grid");
+  items.forEach(function(it){ g.appendChild(stat(it[0],it[1],col)); });
+  return g;
+}
+
+/* ------------------------------------------------------- shared lookups */
+// Two sessions can fall on one day: the Wednesday gym session at 9:30 and the
+// reformer at 4:30. Ordering them by programme name put the reformer in the
+// wrong place. Order by the clock instead, using the watch start when there is
+// one and the timetabled start when there is not.
+function startAt(date, program, w){
+  var t = (w && w.start) || (D.startTimes||{})[program] || "23:59";
+  return date + " " + t;
+}
+function allSessions(){
+  var out=[];
+  (D.workouts||[]).forEach(function(w){
+    out.push({date:w.date, program:w.program, w:w,
+              state:w.manual?"manual":"recorded"}); });
+  (D.unrecorded||[]).forEach(function(u){
+    out.push({date:u.date, program:u.program, w:null, state:"unrecorded",
+              before:!!u.before}); });
+  (D.missedSessions||[]).forEach(function(m){
+    out.push({date:m.date, program:m.program, w:null, state:"missed", why:m.why}); });
+  out.forEach(function(x){ x.at = startAt(x.date, x.program, x.w); });
+  out.sort(function(a,b){ return a.at<b.at?1:(a.at>b.at?-1:0); });
+  return out;
+}
+function tonFor(date, prog){
+  var t=(D.tonnage&&D.tonnage.sessions)||[], w=widAt(date,prog);
+  for(var i=0;i<t.length;i++)
+    if(t[i][0]===date && t[i][1]===w) return t[i][2];
+  return null;
+}
+/* The one place that knows where an exercise keeps its history. A numeric
+   exercise holds it at index 8; one measured in springs or bands holds it in
+   a trailing object. Reading the wrong one is how the Exercises list came to
+   disagree with the page it opens. */
+/* The scale runs blue, yellow, red on David's machine, lightest to heaviest.
+   This turns a point on it back into the setting it came from. */
+var SPRING_NAMES={0:"No spring","1":"Blue","1.47":"Yellow","2.47":"Blue + yellow",
+                  "3.3":"Yellow + red","4.3":"Blue + yellow + red",
+                  "5.3":"Blue + yellow + red + blue"};
+function springName(v){ return SPRING_NAMES[String(v)] || SPRING_NAMES[v] || String(v); }
+
+function exHistory(e){
+  if(!e || !e.length) return [];
+  if(e[8] && e[8].length) return e[8];
+  for(var i=0;i<e.length;i++){
+    if(e[i] && typeof e[i]==="object" && e[i].sessions && e[i].sessions.length)
+      return e[i].sessions;
+  }
+  if(e[4] && e[4].length) return e[4];
+  return [];
+}
+function exKeyByName(name){
+  var ex=D.ex||{};
+  for(var k in ex) if(ex[k][1]===name) return k;
+  return null;
+}
+function sessionsForExercise(name){
+  var out=[], sw=D.sessionWork||{};
+  for(var date in sw){
+    var progs=sw[date];
+    for(var p in progs){
+      for(var i=0;i<progs[p].length;i++){
+        if(progs[p][i].ex===name){ out.push({date:date, program:p, row:progs[p][i]}); break; }
+      }
+    }
+  }
+  out.sort(function(a,b){
+    var A=startAt(a.date,a.program,null), B=startAt(b.date,b.program,null);
+    return A<B?1:(A>B?-1:0); });
+  return out;
+}
+function isMissed(dd, program){
+  var iso=dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+
+    ("0"+dd.getDate()).slice(-2);
+  return (D.missedSessions||[]).some(function(m){
+    return m.date===iso && pshort(m.program)===pshort(program); });
+}
+function nextSession(){
+  var ps=D.programs||[];
+  for(var add=0; add<8; add++){
+    var dd=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+add);
+    for(var i=0;i<ps.length;i++){
+      if(ps[i].dayIdx === dd.getDay()){
+        if(add===0){
+          var hr=parseInt(ps[i].time,10)+( /pm/i.test(ps[i].time) && parseInt(ps[i].time,10)!==12 ? 12:0);
+          if(TODAY.getHours() >= hr) continue;
+        }
+        /* A session already recorded as missed is not up next. On 30 Dec 2026
+           the reformer room was shut, the record said so, and the page still
+           told David the reformer was at 4:30. */
+        if(isMissed(dd, ps[i].name)) continue;
+        return {p:ps[i], when:dd, days:add};
+      }
+    }
+  }
+  return null;
+}
+function weekDone(){
+  /* Count every session in the week, reformer included. Counting only the loaded
+     gym work made Wednesday afternoon disappear. */
+  var mon=new Date(TODAY.getFullYear(),TODAY.getMonth(),
+    TODAY.getDate()-((TODAY.getDay()+6)%7));
+  var iso=function(x){ return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+
+    ("0"+x.getDate()).slice(-2); };
+  var from=iso(mon), seen={}, sw=D.sessionWork||{};
+  for(var date in sw){
+    if(date < from) continue;
+    for(var prog in sw[date]){
+      /* A session later today is scheduled, not done. */
+      var rows=sw[date][prog]||[];
+      var ahead=rows.length && rows[0].status==="Scheduled";
+      if(!ahead) seen[date+"|"+pshort(prog)]=1;
+    }
+  }
+  return { done:Object.keys(seen).length, target:(D.programs||[]).length || 4 };
+}
+/* Every session of the week, loaded or not, as [date, workoutId, kg or null]. */
+function allWork(){
+  var ton={}, out=[], sw=D.sessionWork||{};
+  ((D.tonnage&&D.tonnage.sessions)||[]).forEach(function(t){ ton[t[0]+"|"+t[1]]=t[2]; });
+  for(var date in sw){
+    for(var prog in sw[date]){
+      var w=widAt(date,prog);
+      out.push([date, w, ton[date+"|"+w] || null]);
+    }
+  }
+  out.sort(function(a,b){ return a[0]<b[0]?-1:(a[0]>b[0]?1:(a[1]<b[1]?-1:1)); });
+  return out;
+}
+</script>
+<script>
+
+/* ------------------------------------------------- layout: edit this page */
+/* Every top level screen is a list of named sections that David can reorder or
+   hide, as the style guide requires. Saved to the artifact database when it is
+   there, with localStorage as a cache so it survives a reload either way. */
+var LAYOUT = {}, LDEF = {};
+try { LAYOUT = JSON.parse(localStorage.getItem("fitLayout") || "{}"); } catch(e){ LAYOUT = {}; }
+var DB = null;
+try { if (window.claude && claude.use) DB = claude.use("db"); } catch(e){ DB = null; }
+if (DB && DB.collection) {
+  try {
+    DB.collection("prefs").doc("layout").onSnapshot(function(doc){
+      var v = doc && doc.data && doc.data();
+      if (v && v.json) {
+        try {
+          var inc = JSON.parse(v.json);
+          if (JSON.stringify(inc) !== JSON.stringify(LAYOUT)) { LAYOUT = inc; render(); }
+        } catch(e){}
+      }
+    });
+  } catch(e){}
+}
+function saveLayout(){
+  try { localStorage.setItem("fitLayout", JSON.stringify(LAYOUT)); } catch(e){}
+  if (DB && DB.collection) {
+    try { DB.collection("prefs").doc("layout").set({ json: JSON.stringify(LAYOUT) }); } catch(e){}
+  }
+}
+function layoutFor(page, defs){
+  LDEF[page] = defs;
+  var keys = defs.map(function(d){ return d.key; });
+  var L = LAYOUT[page] || {};
+  var order = (L.order || []).filter(function(k){ return keys.indexOf(k) >= 0; });
+  /* A section added after he arranged the page goes where it was designed to
+     sit, not under everything he had already ordered. */
+  keys.forEach(function(k,i){ if (order.indexOf(k) < 0)
+    order.splice(i ? order.indexOf(keys[i-1])+1 : 0, 0, k); });
+  return { order: order, hidden: L.hidden || {} };
+}
+function sections(app, page, defs){
+  var L = layoutFor(page, defs);
+  L.order.forEach(function(k){
+    if (L.hidden[k]) return;
+    var def = null;
+    defs.forEach(function(x){ if (x.key === k) def = x; });
+    if (!def) return;
+    var node = def.build();
+    if (!node) return;
+    (node.length ? node : [node]).forEach(function(n){ if (n) app.appendChild(n); });
+  });
+  var b = el("button","editbtn","Edit this page");
+  b.onclick = function(){ openSheet(page, defs); };
+  app.appendChild(b);
+}
+function openSheet(page, defs){
+  var L = layoutFor(page, defs);
+  var scrim = el("div","scrim"), sheet = el("div","sheet");
+  function close(){
+    document.removeEventListener("keydown", onkey);
+    scrim.remove(); sheet.remove(); render();
+  }
+  // Escape must dismiss it. Only the scrim did, which a keyboard cannot reach.
+  function onkey(e){ if(e.key === "Escape"){ e.preventDefault(); close(); } }
+  document.addEventListener("keydown", onkey);
+  scrim.onclick = close;
+  var head = document.createElement("header");
+  var reset = el("button","reset","Reset");
+  reset.onclick = function(){ delete LAYOUT[page]; saveLayout(); close(); };
+  var title = document.createElement("b"); title.textContent = "Edit this page";
+  var done = el("button","done","Done");
+  done.onclick = close;
+  head.appendChild(reset); head.appendChild(title); head.appendChild(done);
+  sheet.appendChild(head);
+  var body = el("div","body");
+  body.appendChild(el("div","ehint",
+    "Drag the handle to reorder. Tap the circle to hide or show. "+
+    /* The public link has nowhere shared to save a layout, so it must not
+       promise one. 1 Jan 2027. */
+    (DB && DB.collection ? "Saved to this dashboard, so it looks the same on every device."
+      : "Saved on this device only.")));
+  var order = L.order.slice(), hidden = {};
+  for (var k in L.hidden) hidden[k] = L.hidden[k];
+  function commit(){
+    LAYOUT[page] = { order: order, hidden: hidden };
+    saveLayout();
+  }
+  function paint(){
+    body.querySelectorAll(".erow").forEach(function(n){ n.remove(); });
+    order.forEach(function(k){
+      var def = null;
+      defs.forEach(function(x){ if (x.key === k) def = x; });
+      if (!def) return;
+      var row = el("div","erow" + (hidden[k] ? " off" : ""));
+      row.dataset.key = k;
+      var tog = el("button","tog", hidden[k] ? "\u2295" : "\u2296");
+      tog.style.color = hidden[k] ? "#30D158" : "#FF453A";
+      tog.setAttribute("aria-label", (hidden[k] ? "Show " : "Hide ") + def.label);
+      tog.onclick = function(){ hidden[k] = !hidden[k]; commit(); paint(); };
+      row.appendChild(tog);
+      row.appendChild(el("div","nm", def.label));
+      var grip = el("div","grip");
+      grip.setAttribute("tabindex","0");
+      grip.setAttribute("role","button");
+      grip.setAttribute("aria-label","Reorder " + def.label);
+      grip.innerHTML = '<svg viewBox="0 0 19 15" aria-hidden="true">'+
+        '<path d="M1 2h17M1 7.5h17M1 13h17" stroke="currentColor" stroke-width="1.8" '+
+        'stroke-linecap="round"/></svg>';
+      grip.onkeydown = function(e){
+        var i = order.indexOf(k);
+        if (e.key === "ArrowUp" && i > 0){ order.splice(i,1); order.splice(i-1,0,k);
+          commit(); paint(); e.preventDefault(); }
+        if (e.key === "ArrowDown" && i < order.length-1){ order.splice(i,1); order.splice(i+1,0,k);
+          commit(); paint(); e.preventDefault(); }
+      };
+      grip.addEventListener("pointerdown", function(ev){
+        ev.preventDefault();
+        grip.setPointerCapture(ev.pointerId);
+        row.classList.add("lift");
+        var startY = ev.clientY, from = order.indexOf(k);
+        function move(e2){
+          var rows = [].slice.call(body.querySelectorAll(".erow"));
+          var h = row.getBoundingClientRect().height + 8;
+          var shift = Math.round((e2.clientY - startY) / h);
+          var to = Math.max(0, Math.min(order.length-1, from + shift));
+          if (to !== order.indexOf(k)){
+            order.splice(order.indexOf(k),1); order.splice(to,0,k);
+            commit(); paint();
+            var again = body.querySelector('.erow[data-key="'+k+'"]');
+            if (again){ again.classList.add("lift"); }
+          }
+        }
+        function up(){
+          grip.removeEventListener("pointermove", move);
+          grip.removeEventListener("pointerup", up);
+          body.querySelectorAll(".erow").forEach(function(n){ n.classList.remove("lift"); });
+          commit();
+        }
+        grip.addEventListener("pointermove", move);
+        grip.addEventListener("pointerup", up);
+      });
+      row.appendChild(grip);
+      body.appendChild(row);
+    });
+  }
+  paint();
+  sheet.appendChild(body);
+  document.body.appendChild(scrim);
+  document.body.appendChild(sheet);
+}
+
+/* -------------------------------------------------------------- trends */
+/* Fitness style: the recent window against the one before it, in plain words. */
+function trendsCard(){
+  /* The window is the reader's, not a constant. This card sat hardcoded at 28
+     days beside a Body card hardcoded at 90, on the same screen, neither
+     selectable, while every other surface offered five. David called it
+     consistently inconsistent on 28 Dec 2026 and he was right. */
+  var V = D.vitals || {};
+  var sel = (state.bodyRange && state.bodyRange.trends) || "m";
+  /* This card always means "the last WIN days against the WIN before", so
+     "All time" has to mean something within that shape: half the record
+     against the other half. rangeDays("all") is 0, and the first version fell
+     back to 365, so the card drew a year under a button saying All time. */
+  var WIN = rangeDays(sel);
+  if (!WIN) {
+    var first = null;
+    ["weight","recovery","vo2","rhr","whr","hrv","fat","lean","sleep"]
+      .forEach(function(k){
+        var sr = (D.vitals||{})[k] && D.vitals[k].series;
+        if (sr && sr.length && (!first || sr[0][0] < first)) first = sr[0][0];
+      });
+    var endD = new Date((D.currentTo || first) + "T00:00:00");
+    var span = first
+      ? Math.round((endD - new Date(first + "T00:00:00")) / 86400000)
+      : 56;
+    WIN = Math.max(7, Math.floor(span / 2));
+  }
+  var keys = ["weight","recovery","vo2","rhr","whr","hrv","fat","lean","sleep","kcal","protein"]
+    .filter(function(k){ return V[k] && V[k].series && V[k].series.length >= 6; });
+  if (!keys.length) return null;
+  var c = el("div","card");
+  cardHead(c, "#40C8E0", "Trends", "against the " + WIN + " days before");
+  var tseg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", sel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.trends=rg[0];
+      render();
+    };
+    tseg.appendChild(bt);
+  });
+  c.appendChild(tseg);
+  var any = false;
+  keys.forEach(function(k){
+    var v = V[k], s = v.series;
+    /* Apple only writes cardio recovery after a vigorous session, so that series
+       is sparse. Comparing two fixed 28 day windows silently dropped it. Where
+       there is not enough for two windows, split what there is in half and say so. */
+    var recent = windowed(s, WIN), span;
+    var twice = windowed(s, WIN*2);
+    var prior = twice.slice(0, Math.max(0, twice.length - recent.length));
+    if (recent.length < 3 || prior.length < 4){
+      var half = Math.floor(s.length / 2);
+      if (half < 3) return;
+      prior = s.slice(0, half); recent = s.slice(half);
+      span = "last " + recent.length + " readings vs the " + prior.length + " before";
+    } else if (!rangeDays(sel)) {
+      /* At All time this card compares the recent half of the record with the
+         earlier half, which is not the quantity a measure's own page shows
+         over all time. The row says so, so the two are never mistaken for the
+         same number. */
+      span = "last " + WIN + " days against the " + WIN + " before";
+    } else {
+      /* The window is stated once on the card header, so repeating it on every
+         row was three lines of identical text per vital. */
+      span = "";
+    }
+    function mean(a){ var t=0; a.forEach(function(p){ t+=p[1]; }); return t/a.length; }
+    var a = v.round ? avgFor(v,prior) : mean(prior),
+        b = v.round ? avgFor(v,recent) : mean(recent), dd = b - a;
+    var dead = Math.abs(a) * .02;
+    var dir, col, word;
+    if (Math.abs(dd) <= dead){ dir = "\u2192"; col = "var(--sec)"; word = "holding steady"; }
+    else {
+      var good = v.good === "flat" ? null : (v.good === "up" ? dd > 0 : dd < 0);
+      dir = dd > 0 ? "\u2191" : "\u2193";
+      col = good === null ? "var(--sec)" : (good ? "var(--good)" : "var(--warn)");
+      word = (dd > 0 ? "up " : "down ") + nfmt(Math.abs(Math.abs(a) >= 100 ?
+        Math.round(dd) : Math.round(dd*10)/10)) + " " + v.unit;
+    }
+    any = true;
+    var r = el("button","vr");
+    var ar = el("div"); ar.textContent = dir;
+    ar.style.cssText = "flex:0 0 1.1em;font-size:20px;font-weight:800;color:"+col;
+    r.appendChild(ar);
+    var l = el("div","vl");
+    l.appendChild(el("b", null, v.label));
+    /* The arrow to the left already says "steady", so repeating it in words
+       cost a second line on six of the eight rows for nothing. The words stay
+       where there IS a change, because that is the figure David wanted his EP
+       to see, and a direction alone does not carry how much. */
+    if(word !== "holding steady"){
+      var em = el("em", null, word); em.style.color = col; l.appendChild(em);
+    }
+    r.appendChild(l);
+    var vv = el("div","vv", v.round ? nfmt(b) : nfmt(roundLike(b, v.series, v.dp)));
+    vv.style.color = v.color;
+    var tf = !span && foodDays(v, WIN);
+    if(tf) span = tf.kept+" of "+tf.n+" days"+(v.round?", "+v.unit+" or more":"");
+    if(!span && recent.length < 8){
+      span = recent.length + (recent.length===1?" reading":" readings") +
+             " in this window";
+    }
+    if(span) l.appendChild(el("div","s", span));
+    r.appendChild(vv);
+    r.onclick = function(){ state.tab = "body"; state.stack = [{v:"vital", id:k}];
+      window.scrollTo(0,0); render(); };
+    c.appendChild(r);
+  });
+  if (!any) return null;
+  c.appendChild(el("div","note",
+    "Every figure here is an average over the window named above, set against "+
+    "the period before it. A change inside 2% reads as "+
+    "steady, because night to night noise is bigger than that. A row says how many "+
+    "readings it has whenever that is under eight, because Apple writes some measures "+
+    "rarely, cardio recovery only after a vigorous session, and an average of three "+
+    "should not be read like an average of twenty-eight."));
+  return c;
+}
+
+/* ------------------------------------------------------------- TODAY tab */
+function viewToday(app){
+  app.appendChild(el("h1",null,"Today"));
+  app.appendChild(el("div","kick",
+    DAY[TODAY.getDay()]+" "+TODAY.getDate()+" "+MON[TODAY.getMonth()]));
+  sections(app, "today", [
+    { key:"week",     label:"This week",      build:weekCard },
+    { key:"next",     label:"Up next",        build:nextCard },
+    { key:"last",     label:"Last session",   build:lastCard },
+    { key:"flag",     label:"Flagged",        build:flagCard },
+    { key:"climb",    label:"Climbing most",  build:climbLine },
+    { key:"trends",   label:"Trends",         build:trendsCard },
+    { key:"body",     label:"Body",           build:bodyCard },
+    { key:"awards",   label:"Awards",         build:awards },
+    { key:"work",     label:"Work done",      build:tonnageCard },
+    { key:"reports",  label:"Reports",        build:function(){ return reportsCard(); } }
+  ]);
+  /* Rule D6: the date stays wherever watch data is shown. One short line, not
+     srcNote(), which appends a source sentence David asked to have removed. */
+  app.appendChild(el("div","note", D.currentTo ?
+    "Health data to "+fmtY(D.currentTo) : "No health data yet"));
+}
+
+function weekCard(){
+  var wk=weekDone(), R=54, CIRC=2*Math.PI*R, dash=CIRC*Math.min(1,wk.done/wk.target);
+  var c=el("div","card glow"); c.style.setProperty("--g","rgba(146,232,42,.34)");
+  cardHead(c,"var(--ring)","This week","Mon, Wed, Fri");
+  var flex=el("div"); flex.style.cssText="display:flex;align-items:center;gap:18px;position:relative";
+  var ring=el("div"); ring.style.cssText="flex:0 0 128px;width:128px";
+  ring.innerHTML='<svg viewBox="0 0 130 130" role="img" aria-label="'+wk.done+' of '+wk.target+
+    ' sessions this week"><circle cx="65" cy="65" r="'+R+'" fill="none" stroke="var(--card2)" '+
+    'stroke-width="11"/><circle cx="65" cy="65" r="'+R+'" fill="none" stroke="var(--ring)" '+
+    'stroke-width="11" stroke-linecap="round" stroke-dasharray="'+CIRC.toFixed(1)+' '+
+    CIRC.toFixed(1)+'" stroke-dashoffset="'+CIRC.toFixed(1)+'" transform="rotate(-90 65 65)" '+
+    'style="transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)"/>'+
+    '<text x="65" y="62" text-anchor="middle" font-size="28" font-weight="700" '+
+    'fill="currentColor" font-family="-apple-system,SF Pro Rounded,system-ui">'+wk.done+'</text>'+
+    '<text x="65" y="81" text-anchor="middle" font-size="12" fill="var(--sec)">of '+
+    wk.target+'</text></svg>';
+  flex.appendChild(ring);
+  var side=el("div"); side.style.flex="1";
+  var tsess=(D.tonnage&&D.tonnage.sessions)||[];
+  var lastT=tsess.length?tsess[tsess.length-1]:null;
+  if(lastT){
+    var a=el("div","rnd"); a.style.fontSize="var(--t-title1)";
+    a.textContent=(lastT[2]/1000).toFixed(1)+" t";
+    side.appendChild(a);
+    side.appendChild(el("div","sub","lifted "+fmtFull(lastT[0])));
+  }
+  var b=el("div","rnd"); b.style.cssText="font-size:var(--t-title1);margin-top:8px";
+  side.appendChild(b);
+  side.appendChild(el("div","sub","since September"));
+  flex.appendChild(side); c.appendChild(flex);
+  setTimeout(function(){
+    var cir=ring.querySelectorAll("circle")[1];
+    if(cir) cir.setAttribute("stroke-dashoffset", (CIRC-dash).toFixed(1));
+    countUp(b, Math.round((D.tonnage||{}).total/1000), " t");
+  },60);
+  return c;
+}
+
+function nextCard(){
+  var nx=nextSession(); if(!nx) return null;
+  var c2=el("div","card");
+  cardHead(c2, PAL[nx.p.id]||"var(--w2)","Up next",
+    nx.days===0?"today":(nx.days===1?"tomorrow":null));
+  var btn=el("button","up");
+  var when=el("div","when");
+  when.appendChild(el("b",null,DAY[nx.when.getDay()].toUpperCase()));
+  when.appendChild(el("span",null,nx.p.time));
+  btn.appendChild(when);
+  var mid=el("div");
+  var nm=el("div",null,nx.p.name); nm.style.cssText="font-size:17px;font-weight:700";
+  mid.appendChild(nm);
+  mid.appendChild(el("div","sub",nx.p.sub));
+  btn.appendChild(mid);
+  var ch=el("span","chev"); ch.textContent="\u203A"; btn.appendChild(ch);
+  btn.onclick=function(){ state.seg=nx.p.id; setTab("programs"); };
+  c2.appendChild(btn);
+  return c2;
+}
+
+function lastCard(){
+  /* A session added by hand in Health carries real heart rate, so it belongs
+     with the recorded ones. Filtering on state==="recorded" put the 23 Dec
+     reformer in the "no watch data" branch even though it had data, and the
+     note then told him to send an export that he had already sent. */
+  /* Missed sessions are left out: a day the room was shut is not the last
+     session, and the card below would blame the watch for it. */
+  var sess=allSessions().filter(function(s){ return s.state!=="missed"; });
+  var rec=sess.filter(function(s){ return !!s.w; });
+  var newest=sess.length?sess[0]:null;
+  var out=[];
+  if(newest && !newest.w){
+    var cw=el("div","card");
+    cardHead(cw, colFor(newest.program,newest.date), "Last session", fmtFull(newest.date));
+    var t=tonFor(newest.date,newest.program);
+    var hd=el("div","hero rnd");
+    hd.style.color = colFor(newest.program,newest.date);
+    if(t){ hd.textContent=(t/1000).toFixed(1);
+           hd.appendChild(el("small",null," tonnes lifted")); }
+    else { hd.textContent="No heart rate"; hd.style.fontSize="22px"; }
+    cw.appendChild(hd);
+    /* Why there is no heart rate depends on whether the export reaches that
+       day. Saying "send an export" when one has already arrived is wrong. */
+    var covered = D.currentTo && newest.date <= D.currentTo;
+    cw.appendChild(el("div","sub", pshort(newest.program)+". "+
+      (covered ? "The watch was not started for this one."
+               : "No watch data for it yet.")));
+    cw.appendChild(el("div","note", covered
+      ? ("Watch data runs to "+fmtY(D.currentTo)+", so this session is covered "+
+         "by the export. Starting the workout on the watch, or adding it by hand "+
+         "in Health, gives it a heart rate.")
+      : ("Heart rate appears once you send an export covering "+fmtY(newest.date)+
+         ". Watch data currently runs to "+
+         (D.currentTo?fmtY(D.currentTo):"nothing yet")+".")));
+    out.push(cw);
+  }
+  if(rec.length){
+    var x=rec[0], w=x.w, col=colFor(x.program,x.date);
+    var c3=el("div","card glow"); c3.style.setProperty("--g","rgba(250,17,79,.34)");
+    cardHead(c3,col, (newest && !newest.w) ? "Last with heart rate" : "Last session",
+      fmtFull(x.date)+", "+w.start);
+    var hero=el("div","hero rnd"); hero.style.color="var(--w1)";
+    var hv=el("span"); hero.appendChild(hv);
+    hero.appendChild(el("small",null,"peak bpm"));
+    c3.appendChild(hero);
+    c3.appendChild(el("div","sub",pshort(x.program)+", "+w.minutes+" minutes"+
+      (x.state==="manual" ? ", added by hand" : "")));
+    if(w.trace&&w.trace.length>1){
+      c3.appendChild(chart({points:w.trace, numericX:true, color:"var(--w1)", height:122,
+        bands:true, basis:w.zoneBasis, markPeak:true, dots:false, unit:"bpm",
+        label:"Heart rate", pad:false}));
+    }
+    var recv = w.appleRecovery || w.setDrop;
+    c3.appendChild(statGrid([[w.avgHR,"average bpm"],[w.activeKcal,"kcal active"],
+      [recv?Math.round(recv):"no data", "bpm recovery"]],
+      "var(--fg)"));
+    var open=el("button","row"); open.style.cssText="margin-top:4px;border-radius:var(--r-md)";
+    var om=el("div","m"); om.appendChild(el("div","n","Open this session")); open.appendChild(om);
+    var ch2=el("span","chev"); ch2.textContent="\u203A"; open.appendChild(ch2);
+    open.onclick=function(){ state.tab="sessions";
+      state.stack=[{v:"session",id:x.date+"|"+x.program}]; window.scrollTo(0,0); render(); };
+    c3.appendChild(open);
+    out.push(c3);
+    setTimeout(function(){ countUp(hv, w.maxHR, ""); },80);
+  }
+  return out.length?out:null;
+}
+
+/* ------------------------------------------------------------ climbing */
+/* Which parts of the body keep being asked for more. gen_data.py works the
+   increases out from the sessions; this only counts them. The colours are a
+   rate: red is five sessions or more in 28 days, orange three or four, and
+   longer or shorter windows ask for the same rate, or everything would be red
+   by Easter. */
+function climbDays(sel){
+  var span=Math.round((d(isoDay(TODAY))-d(D.climb.since))/864e5)+1;
+  var n=rangeDays(sel); return n ? Math.min(n,span) : span;
+}
+function climbBands(sel){
+  var per=climbDays(sel)/28, red=Math.max(2,Math.round(5*per));
+  return { red:red, amber:Math.min(red-1, Math.max(1,Math.round(3*per))) };
+}
+function climbCol(n, b){
+  return !n ? "var(--card2)" : n>=b.red ? "#FA114F" : n>=b.amber ? "#FF9F0A" : "#0A84FF";
+}
+function climbUps(sel, area){
+  var cut=cutoffFor(rangeDays(sel));
+  return D.climb.ups.filter(function(u){
+    return (!cut || u[0]>=cut) && (!area || u[1]===area); });
+}
+/* Sessions, not increases: two lifts going up on one day is one day. */
+function climbCount(sel, area){
+  var seen={}; climbUps(sel,area).forEach(function(u){ seen[u[0]]=1; });
+  return Object.keys(seen).length;
+}
+function climbRank(sel){
+  return Object.keys(D.climb.names).map(function(k){ return [k, climbCount(sel,k)]; })
+    .sort(function(a,b){ return b[1]-a[1] || (D.climb.names[a[0]]<D.climb.names[b[0]]?-1:1); });
+}
+function climbSel(){ return (state.bodyRange && state.bodyRange.climb) || "m"; }
+function sess(n){ return n+" session"+(n===1?"":"s"); }
+
+function climbFigure(sel, on){
+  var b=climbBands(sel);
+  function sh(k,path){
+    if(k==="n") return '<path fill="var(--card2)" d="'+path+'"/>';
+    var n=climbCount(sel,k);
+    return '<path class="mus'+(k===on?" on":"")+'" data-area="'+k+'" fill="'+climbCol(n,b)+
+      '" d="'+path+'"/>'; }
+  function oval(x,y,a,c){ return sh("n","M"+(x-a)+" "+y+"a"+a+" "+c+" 0 1 0 "+(2*a)+" 0a"+a+" "+c+" 0 1 0 "+(-2*a)+" 0Z"); }
+  function both(h){ return h+'<g transform="matrix(-1 0 0 1 160 0)">'+h+'</g>'; }
+  function arm(k){ return sh("sho","M58 56Q42 52 36 66Q34 78 40 80Q52 78 58 66Z")+
+    sh(k,"M37 83Q30 100 30 115Q35 121 42 116Q49 98 48 80Q42 84 37 83Z")+
+    sh("grip","M29 120Q22 138 22 156Q26 160 31 156Q41 136 41 121Q35 125 29 120Z")+oval(25,168,6,8); }
+  var foot=sh("n","M57 312Q48 322 56 323L70 323Q71 316 70 312Z");
+  var head=oval(80,25,13,17)+sh("n","M73 40H87V52H73Z");
+  var front=head+both(sh("chest","M79 58Q64 54 60 60Q54 74 58 84Q68 92 79 86Z")+arm("bi")+
+    sh("core","M79 90Q68 95 59 90Q60 118 57 142Q66 154 79 158Z")+
+    sh("quad","M56 148Q48 180 55 232Q63 238 72 232Q79 200 78 162Q66 158 56 148Z")+
+    sh("n","M56 240Q51 270 58 310H70Q76 268 72 240Q64 244 56 240Z")+foot);
+  var rear=head+both(sh("back","M79 54Q66 54 60 58Q54 78 61 104Q70 116 79 118Z")+arm("tri")+
+    sh("n","M61 109Q61 122 58 134Q68 128 79 132V122Q70 120 61 109Z")+
+    sh("ham","M57 139Q50 150 51 166Q64 178 79 168V137Q68 133 57 139Z")+
+    sh("ham","M51 171Q50 205 56 234Q64 239 73 234Q79 200 78 174Q64 182 51 171Z")+
+    sh("calf","M56 240Q49 262 57 286Q64 291 71 286Q77 262 73 240Q64 244 56 240Z")+
+    sh("n","M58 291Q57 302 58 310H70V291Q64 295 58 291Z")+foot);
+  var w=el("div","fig");
+  w.innerHTML='<svg viewBox="0 0 340 350" role="img" aria-label="Front and back of the body, '+
+    'coloured by how many sessions had an increase. The same figures are listed below.">'+
+    '<g>'+front+'</g><g transform="translate(180)">'+rear+'</g>'+
+    '<text x="80" y="346">Front</text><text x="260" y="346">Back</text></svg>';
+  w.onclick=function(ev){
+    var a=ev.target.getAttribute && ev.target.getAttribute("data-area");
+    if(a) climbOpen(a); };
+  return w;
+}
+function climbOpen(area){
+  var top=state.stack[state.stack.length-1];
+  if(top && top.v==="climb"){ top.id=area; render();
+    var t=document.getElementById("climbing"); if(t) t.scrollIntoView({block:"nearest"}); }
+  else go({v:"climb",id:area});
+}
+function climbKey(sel){
+  var b=climbBands(sel), k=el("div","fkey");
+  function span(lo,hi){ return lo===hi?""+lo : lo+(hi-lo===1?" or ":" to ")+hi; }
+  [["#FA114F", b.red+" or more"], ["#FF9F0A", span(b.amber,b.red-1)]]
+    .concat(b.amber>1 ? [["#0A84FF", span(1,b.amber-1)]] : [])
+    .forEach(function(x){ var i=el("span"), o=el("i"); o.style.background=x[0];
+      i.appendChild(o); i.appendChild(document.createTextNode(x[1])); k.appendChild(i); });
+  k.appendChild(el("span",null,"sessions"));
+  return k;
+}
+function climbCard(on, full){
+  if(!(D.climb && D.climb.ups.length)) return null;
+  var sel=climbSel(), c=el("div","card");
+  cardHead(c,"#FA114F",full?"Body map":"What's climbing",rangeLabel(sel).toLowerCase());
+  var seg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", sel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){ state.bodyRange=state.bodyRange||{};
+      state.bodyRange.climb=rg[0]; render(); };
+    seg.appendChild(bt);
+  });
+  c.appendChild(seg);
+  c.appendChild(climbFigure(sel,on));
+  c.appendChild(climbKey(sel));
+  if(!full){
+    c.appendChild(climbRows(sel, climbRank(sel).slice(0,3)));
+    var all=el("button","row"), m=el("div","m"); m.appendChild(el("div","n","All areas"));
+    all.appendChild(m); var ch=el("span","chev"); ch.textContent="\u203A"; all.appendChild(ch);
+    all.onclick=function(){ go({v:"climb",id:climbRank(sel)[0][0]}); };
+    c.lastChild.appendChild(all);
+  }
+  return c;
+}
+function climbRows(sel, list){
+  var b=climbBands(sel), box=el("div","rows");
+  list.forEach(function(x){
+    var row=el("button","row"), dt=el("span","dot"); dt.style.background=climbCol(x[1],b);
+    row.appendChild(dt);
+    var m=el("div","m"); m.appendChild(el("div","n",D.climb.names[x[0]])); row.appendChild(m);
+    var v=el("div","v",sess(x[1])); v.style.color="var(--sec)"; row.appendChild(v);
+    var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+    row.onclick=function(){ climbOpen(x[0]); };
+    box.appendChild(row);
+  });
+  return box;
+}
+function viewClimb(app, area){
+  var sel=climbSel(), n=climbCount(sel,area), b=climbBands(sel);
+  app.appendChild(el("h1",null,"What's climbing"));
+  app.appendChild(el("div","kick","Worked out from my own sessions"));
+  app.appendChild(climbCard(area,true));
+  var lab=el("div","lbl",D.climb.names[area]+", "+(n?sess(n):"none in this window"));
+  lab.id="climbing"; if(n) lab.style.color=climbCol(n,b); app.appendChild(lab);
+  var ups=climbUps(sel,area);
+  if(ups.length){
+    var box=el("div","rows");
+    ups.slice(0,40).forEach(function(u){
+      var row=el("button","row"), m=el("div","m");
+      m.appendChild(el("div","n",D.ex[u[2]][1])); m.appendChild(el("div","s",fmtFull(u[0])));
+      row.appendChild(m);
+      var v=el("div","v",(u[4]||"No weight")+" to "+u[5]+" "+u[3]);
+      v.style.color="var(--fg)"; row.appendChild(v);
+      var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+      row.onclick=function(){ go({v:"exercise",id:u[2]}); };
+      box.appendChild(row);
+    });
+    app.appendChild(box);
+    if(ups.length>40) app.appendChild(el("div","note","Showing the latest 40 of "+ups.length+"."));
+  } else app.appendChild(el("div","empty","Nothing here went up in this window."));
+  app.appendChild(el("div","lbl","All areas"));
+  app.appendChild(climbRows(sel, climbRank(sel)));
+  app.appendChild(el("div","note",
+    "Counts the sessions where weight went up, or reps went up at the same weight. "+
+    "It shows how often I pushed, not strain, and not whether it was too much. Each "+
+    "exercise counts toward one main area. The areas and the colour cut-offs were "+
+    "chosen for this page and my EP has not checked them. Bands, springs, holds and "+
+    "stretches are left out, and so is anything done away from my gym."));
+}
+function climbLine(){
+  if(!(D.climb && D.climb.ups.length)) return null;
+  var sel=climbSel(), rank=climbRank(sel), top=rank[0][1];
+  if(!top) return null;
+  var ties=rank.filter(function(x){ return x[1]===top; });
+  var c=el("div","card");
+  cardHead(c,"#FA114F","Climbing most",rangeLabel(sel).toLowerCase());
+  c.appendChild(climbRows(sel, ties.slice(0,3)));
+  return c;
+}
+/* ----------------------------------------------------------------- notes */
+/* What David wrote about a session. Two sources, one list: everyday notes, and
+   the comments about something physical. Shown on the session it belongs to and
+   on the exercise it is about, and nowhere else. */
+function isPhysical(n){ return n.type==="niggle" || n.type==="pain"; }
+function notesWhere(test){
+  return (D.notes||[]).concat(D.comments||[]).filter(test)
+    .sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+}
+function notesCard(list, heading, target){
+  if(!list.length) return null;
+  var c=el("div","card notes");
+  cardHead(c,"var(--w2)",list.length===1?"Note":"Notes","reported by me");
+  list.forEach(function(n){
+    var to=target(n), b=el(to?"button":"div","nt");
+    var h=el("div","nh",heading(n));
+    if(isPhysical(n)) h.appendChild(el("span","np",
+      n.status==="resolved"?"niggle, settled":"niggle"));
+    if(to){ var ch=el("span","chev"); ch.textContent="\u203A"; ch.style.marginLeft="6px"; h.appendChild(ch); }
+    b.appendChild(h); b.appendChild(el("div","nx",n.text));
+    if(to) b.onclick=function(){ go(to); };
+    c.appendChild(b);
+  });
+  return c;
+}
+function flagCard(){
+  /* Only something physical, and only while it is live. This showed the newest
+     comment of any kind, so "elbow felt good at 25 kg" was drawn as a warning. */
+  var live=(D.comments||[]).filter(function(c){
+    return isPhysical(c) && c.status!=="resolved"; });
+  if(!live.length) return null;
+  var cm=live[0];
+  var c4=el("div","card");
+  cardHead(c4,"var(--w2)","Flagged",fmt(cm.date));
+  var fl=el("div","flag");
+  fl.appendChild(el("div","i","!"));
+  var p=el("p"); p.innerHTML="<b>"+esc(cm.exercise)+".</b> "+esc(cm.text);
+  fl.appendChild(p); c4.appendChild(fl);
+  return c4;
+}
+
+function bodyCard(){
+  var V=D.vitals||{};
+  var keys=["vo2","recovery","rhr","whr"].filter(function(k){ return V[k]; });
+  if(!keys.length) return null;
+  var c5=el("div","card");
+  /* Hardcoded at 90 days beside a Trends card hardcoded at 28, on one screen,
+     neither selectable. The caption is now whatever the reader picked, so it
+     cannot drift from the rows again. */
+  var bsel=(state.bodyRange && state.bodyRange.todayBody) || "m";
+  cardHead(c5,"#40C8E0","Body", rangeLabel(bsel).toLowerCase());
+  var bseg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", bsel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.todayBody=rg[0];
+      render();
+    };
+    bseg.appendChild(bt);
+  });
+  c5.appendChild(bseg);
+  keys.forEach(function(k){ c5.appendChild(vitalRow(k, bsel)); });
+  return c5;
+}
+
+function nfmt(n){
+  if(typeof n!=="number") return String(n);
+  return Math.abs(n)>=1000 ? n.toLocaleString("en-AU") : String(n);
+}
+function deltaWord(v){
+  /* A tenth of a step is not a thing. Round the change to whole units once the
+     measure itself is in the hundreds. */
+  var raw=v.last-v.first;
+  var dd=Math.abs(v.first)>=100 ? Math.round(raw) : Math.round(raw*10)/10;
+  var dead=Math.abs(v.first)*.02;
+  if(Math.abs(dd)<=dead) return {w:"steady", c:"var(--sec)"};
+  var good = v.good==="flat" ? null : (v.good==="up" ? dd>0 : dd<0);
+  return { w:(dd>0?"up ":"down ")+nfmt(Math.abs(dd)),
+           c: good===null?"var(--sec)":(good?"var(--good)":"var(--warn)") };
+}
+function sinceStart(v){
+  if(!v || !v.baseline) return null;
+  var dd=Math.round((v.latest[1]-v.baseline.value)*10)/10;
+  return { drop:Math.abs(dd), dir:dd<0?"down":"up", base:v.baseline };
+}
+/* Ranges for the Body page. A single latest reading is the wrong thing to show
+   a third party: on 26 Dec 2026 David's resting heart rate read 62, the
+   Christmas spike, while his month sits near 59. An EP reading 62 off this
+   page would think he had been misreporting himself. So each section picks a
+   window and every row shows the AVERAGE over it, with the latest reading kept
+   underneath rather than hidden. David, 26 Dec 2026. */
+/* 28 days rather than a calendar month, and it opens there. Four whole weeks
+   counts every weekday the same number of times; a 30-day window counts two of
+   them twice, which bends an average for anyone who trains to a weekly
+   pattern, as David does. His request, 26 Dec 2026. */
+var RANGES=[["w","Week",7],["m","28 days",28],["q","3 Months",90],
+            ["y","Year",365],["all","All time",0]];
+
+function rangeDays(id){
+  for(var i=0;i<RANGES.length;i++) if(RANGES[i][0]===id) return RANGES[i][2];
+  return 30;
+}
+function rangeLabel(id){
+  for(var i=0;i<RANGES.length;i++) if(RANGES[i][0]===id) return RANGES[i][1];
+  return "28 days";
+}
+/* Counted back from the last day the data covers, not from the newest reading
+   in this particular series: a weight last taken nine days ago must not be
+   allowed to masquerade as "this week". */
+function isoDay(d){
+  /* The date on the wall here, not in Greenwich. toISOString() converts to
+     UTC first, which in Melbourne turns midnight into the day before, so
+     "Week" averaged eight days and "28 days" averaged twenty-nine. Found 29
+     Dec 2026 because the PDF report, which counts in Python, disagreed. */
+  return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+
+    ("0"+d.getDate()).slice(-2);
+}
+function cutoffFor(days){
+  if(!days) return null;
+  var end = D.currentTo;
+  if(!end) return null;
+  var d = new Date(end+"T00:00:00");
+  d.setDate(d.getDate()-(days-1));
+  return isoDay(d);
+}
+function windowed(series, days){
+  if(!series || !series.length) return [];
+  if(!days) return series.slice();
+  var cut = cutoffFor(days) ||
+    (function(){ var d=new Date(series[series.length-1][0]+"T00:00:00");
+                 d.setDate(d.getDate()-(days-1));
+                 return isoDay(d); })();
+  /* Closed at both ends. A weigh-in he gives by hand can be a day ahead of the
+     export, and 28 days then held 29 and disagreed with the PDF. */
+  /* What he measures by hand does not wait for the next export. */
+  return series.filter(function(p){
+    return p[0] >= cut && (series.hand || !D.currentTo || p[0] <= D.currentTo); });
+}
+function avgOf(series){
+  if(!series || !series.length) return null;
+  var t=0; for(var i=0;i<series.length;i++) t+=series[i][1];
+  return t/series.length;
+}
+/* Round an average no finer than the readings it came from: averaging whole
+   step counts must not produce 6,482.33 steps. */
+function dpOf(series){
+  var dp=0;
+  for(var i=0;i<series.length;i++){
+    var str=String(series[i][1]), dot=str.indexOf(".");
+    if(dot>=0) dp=Math.max(dp, str.length-dot-1);
+  }
+  return Math.min(dp,2);
+}
+function roundLike(x, series, dp){
+  /* One decimal, because an average of whole readings genuinely lands between
+     them: 50.7 bpm carries information that 51 throws away. Anything in the
+     thousands stays whole, since 6,482.3 steps is a false precision. */
+  if(dp === 0) return String(Math.round(x));
+  if(Math.abs(x)>=1000) return String(Math.round(x));
+  var d2 = (dp == null) ? Math.max(dpOf(series),1) : dp;
+  return x.toFixed(Math.min(d2,2));
+}
+
+/* Food days. Calories are given to the nearest 50 because single days are out by
+   a couple of hundred, and every comparison uses the rounded figures so the
+   change is the difference between the two numbers he can see. */
+function avgFor(v, rows){
+  var a=avgOf(rows); return (v.round && a!=null) ? Math.round(a/v.round)*v.round : a;
+}
+function foodDays(v, days){
+  if(!v.food) return null;
+  var kept=windowed(v.series,days), out=windowed(v.skipped||[],days);
+  var all=v.series.concat(v.skipped||[]).map(function(p){ return p[0]; }).sort();
+  var n=days || Math.round((d(D.currentTo)-d(all[0]))/864e5)+1;
+  return { kept:kept.length, low:out.length, n:n,
+           blank:n-kept.length-out.length };
+}
+function vitalRow(k, rangeId){
+  var v=(D.vitals||{})[k]; if(!v) return el("span");
+  var days=rangeDays(rangeId||"m");
+  var win=windowed(v.series, days);
+  var r=el("button","vr");
+  var l=el("div","vl");
+  l.appendChild(el("b",null,v.label));
+
+  if(win.length){
+    /* Against the matching window before it, not first reading against last.
+       A daily measure bounces: resting heart rate ran 51 at the start of the
+       month and 62 on Christmas, which as first-against-last reads "up 10"
+       beside an average that barely moved. Period against period is the
+       comparison that means something, and it is what Apple's Trends does. */
+    var prev=windowed(v.series, days?days*2:0);
+    var cmp=days ? prev.slice(0, Math.max(0, prev.length-win.length)) : [];
+    var sub=el("div","s");
+    if(cmp.length){
+      var dw=deltaWord({first:avgFor(v,cmp), last:avgFor(v,win), good:v.good});
+      var em=el("em",null,dw.w+(dw.w==="steady"?"":" on the period before"));
+      em.style.color=dw.c; sub.appendChild(em);
+      sub.appendChild(document.createTextNode(" \u00B7 "));
+    }
+    var fd=foodDays(v,days);
+    sub.appendChild(document.createTextNode(
+      (fd ? fd.kept+" of "+fd.n+" days" : win.length+(win.length===1?" reading":" readings"))+
+      ", latest "+(v.latestPair||nfmt(v.latest[1]))+" on "+fmt(v.latest[0])));
+    l.appendChild(sub);
+    /* The whole-record line, where there is a stated starting point. Dropped
+       by accident when this row was rewritten for windows on 26 Dec 2026, and
+       the spec check caught it: David's 118 kg first weigh-in is a fact he
+       gave me, and the only place it appears. */
+    var ss=sinceStart(v);
+    if(ss) l.appendChild(el("div","s", ss.base.value+" to "+v.latest[1]+" "+v.unit+
+      ", "+ss.dir+" "+ss.drop+" since "+fmtY(ss.base.date)));
+  } else {
+    var em0=el("em",null,"no readings"); em0.style.color="var(--sec)";
+    l.appendChild(em0);
+    l.appendChild(el("div","s", "nothing in the last "+
+      rangeLabel(rangeId||"m").toLowerCase()+". Latest "+
+      (v.latestPair||nfmt(v.latest[1]))+" "+v.unit+" on "+fmtY(v.latest[0])));
+  }
+  r.appendChild(l);
+  var sp=el("span"); sp.style.cssText="flex:0 0 68px";
+  sp.innerHTML=spark(win.length>1?win:v.series, v.color); r.appendChild(sp);
+
+  var shown;
+  if(!win.length){
+    shown = "\u2013";
+  } else if(v.pair && v.second){
+    /* Blood pressure averages both numbers or neither: a mean systolic beside
+       a latest diastolic would be a reading nobody ever had. */
+    var dia=windowed(v.second, days);
+    shown = nfmt(roundLike(avgOf(win), v.series, v.dp)) + "/" +
+            (dia.length ? nfmt(roundLike(avgOf(dia), v.second, v.dp)) : "\u2013");
+  } else {
+    shown = v.round ? nfmt(avgFor(v,win)) : nfmt(roundLike(avgOf(win), v.series, v.dp));
+  }
+  var vv=el("div","vv", shown);
+  vv.style.color=v.color; vv.appendChild(el("small",null,v.unit+(v.round&&win.length?" or more":"")));
+  r.appendChild(vv);
+  r.onclick=function(){ go({v:"vital",id:k}); };
+  return r;
+}
+
+function monogram(){
+  var g='<defs><linearGradient id="mgf" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="#fff" stop-opacity="1"/>'+
+    '<stop offset="1" stop-color="#fff" stop-opacity=".88"/></linearGradient></defs>';
+  var ring='<circle cx="60" cy="60" r="55" fill="#000" fill-opacity=".20"/>'+
+    '<circle cx="60" cy="60" r="55" fill="none" stroke="#fff" stroke-opacity=".30" '+
+    'stroke-width="1.2"/>'+
+    '<circle cx="60" cy="60" r="49" fill="none" stroke="#fff" stroke-opacity=".16" '+
+    'stroke-width="1"/>';
+  function letters(dx,dy,fill,op){
+    return '<g transform="translate('+dx+','+dy+')" fill="'+fill+'" fill-opacity="'+op+'" '+
+      'font-family="-apple-system,SF Pro Display,Georgia,serif" font-weight="700" '+
+      'font-size="44" letter-spacing="-1">'+
+      '<text x="60" y="76" text-anchor="middle">DM</text></g>';
+  }
+  var marks='<g font-family="-apple-system,system-ui" font-size="11" fill="#fff" '+
+    'fill-opacity=".86" letter-spacing="1.9" font-weight="700">'+
+    '<text x="60" y="27" text-anchor="middle">KL</text>'+
+    '<text x="60" y="100" text-anchor="middle">SINCE 2025</text></g>';
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">'+g+ring+
+    letters(0,2,"#000",".62")+letters(0,-1.4,"#fff",".40")+
+    '<g fill="url(#mgf)" font-family="-apple-system,SF Pro Display,Georgia,serif" '+
+    'font-weight="700" font-size="44" letter-spacing="-1">'+
+    '<text x="60" y="76" text-anchor="middle">DM</text></g>'+marks+'</svg>';
+}
+
+/* Counted, never typed: this said "Only two missed" when the list beside it
+   showed four. 1 Jan 2027. */
+function missedLine(){
+  var n=allSessions().filter(function(x){ return x.state==="missed"; }).length;
+  return n ? n+" missed, and "+(n===1?"it stays":"they stay")+" in the list." : "None missed.";
+}
+function awardList(){
+  var out=[], ex=D.ex||{}, V=D.vitals||{};
+  var tb=ex.trapbar;
+  if(tb && tb[8] && tb[8].length){
+    var cur=tb[8][tb[8].length-1];
+    out.push({id:"trapbar", big:cur[1], unit:"kg", name:"Trap bar", date:cur[0],
+      grad:"linear-gradient(145deg,#FF375F,#FA114F 45%,#8E0B2E)", sh:"#FA114F",
+      story:"Heaviest trap bar deadlift recorded, for three sets of ten. Before this "+
+        "programme began I could not lift the empty 20 kg bar, and it was taken out of the "+
+        "programme until I got stronger."});
+    if(V.weight) out.push({id:"ratio", big:(cur[1]/V.weight.latest[1]).toFixed(2), unit:"\u00D7 bodyweight",
+      name:"Bodyweight", date:cur[0],
+      grad:"linear-gradient(145deg,#FFD60A,#FF9F0A 50%,#B35C00)", sh:"#FF9F0A",
+      story:"Deadlifting "+cur[1]+" kg at "+V.weight.latest[1]+" kg bodyweight. The first time "+
+        "I pulled more than my own weight was 90 kg in September 2026."});
+  }
+  var Wv=V.weight, ss=Wv && Wv.baseline ?
+    Math.round((Wv.baseline.value-Wv.latest[1])*10)/10 : 0;
+  if(ss>=5){
+    out.push({id:"lost", big:ss, unit:"kg lost", name:"Weight", date:Wv.latest[0],
+      grad:"linear-gradient(145deg,#8FEFFF,#40C8E0 50%,#055E68)", sh:"#40C8E0",
+      story:"Down from "+Wv.baseline.value+" kg "+Wv.baseline.label+" on "+
+        fmtY(Wv.baseline.date)+", to "+Wv.latest[1]+" kg. Through all of it the lifting kept "+
+        "going up, so the weight came off without the strength following it."});
+  }
+  var T=D.tonnage||{};
+  if(T.total>=100000){
+    var step=Math.floor(T.total/100000)*100, run=0, when=null;
+    (T.sessions||[]).forEach(function(t){ if(when===null){ run+=t[2];
+      if(run>=step*1000) when=t[0]; } });
+    out.push({id:"tonnes", big:step, unit:"tonnes", name:"Lifted", date:when,
+      grad:"linear-gradient(145deg,#8E8CF0,#5E5CE6 50%,#2B2A8C)", sh:"#5E5CE6",
+      story:"Total external load moved across every recorded session. Sets times reps times "+
+        "the weight actually lifted. Carries and the sled count as load times laps."});
+  }
+  if(D.since){
+    var mo=Math.round((TODAY-d(D.since))/(1000*60*60*24*30.44));
+    out.push({id:"months", big:mo, unit:"months", name:"Training", date:D.since,
+      grad:"linear-gradient(145deg,#C6F96E,#92E82A 50%,#3E7A00)", sh:"#92E82A", dark:true,
+      story:"Training at "+(D.venue||"the gym")+" since "+fmtY(D.since)+", three supervised "+
+        "sessions a week plus reformer Pilates."});
+  }
+  var allS=allSessions().filter(function(x){ return x.state!=="missed"; });
+  if(allS.length>=50){
+    var step2=Math.floor(allS.length/50)*50;
+    var sorted=allS.slice().sort(function(a,b){ return a.at<b.at?-1:(a.at>b.at?1:0); });
+    out.push({id:"sessions", big:step2, unit:"sessions", name:"Sessions",
+      date:(sorted[step2-1]||sorted[sorted.length-1]).date,
+      grad:"linear-gradient(145deg,#5AC8FA,#40C8E0 50%,#006E7A)", sh:"#40C8E0",
+      story:"Sessions completed and recorded, gym and reformer together. "+
+        missedLine()});
+  }
+  /* Milestones are earned awards too, so they get the same treatment rather than
+     a row of grey dots. Colour cycles so the shelf reads as a set, not a list. */
+  var MG=[["linear-gradient(145deg,#FF9DBE,#FA114F 52%,#7A0730)","#FA114F"],
+          ["linear-gradient(145deg,#FFE27A,#FF9F0A 52%,#9A4E00)","#FF9F0A"],
+          ["linear-gradient(145deg,#9D9BF4,#5E5CE6 52%,#2B2A8C)","#5E5CE6"],
+          ["linear-gradient(145deg,#8FEFFF,#40C8E0 52%,#055E68)","#40C8E0"],
+          ["linear-gradient(145deg,#CDFB8C,#92E82A 52%,#3A6E00)","#92E82A"]];
+  (D.milestones||[]).slice().reverse().slice(0,6).forEach(function(m,i){
+    var g=MG[i%MG.length];
+    out.push({id:"m"+i, big:"\u2605", unit:"", name:m[1], date:m[0], small:true,
+      grad:g[0], sh:g[1], dark:(i%MG.length===4), story:m[2]||""});
+  });
+  return out;
+}
+
+function awards(){
+  var c=el("div","card");
+  cardHead(c,"#FFD60A","Awards",null);
+  var list=awardList();
+  if(!list.length){ c.appendChild(el("div","empty","No awards yet.")); return c; }
+  var box=el("div","badges");
+  list.forEach(function(g){
+    var b=el("div","bg");
+    var btn=el("button");
+    btn.setAttribute("aria-label", g.name+", earned "+(g.date?fmtY(g.date):""));
+    var r=el("div","ring");
+    r.style.background=g.grad; r.style.setProperty("--sh",g.sh);
+    if(g.dark) r.style.color="#1C1C1E";
+    var sp=el("span");
+    sp.innerHTML=(g.small?'<span style="font-size:22px">'+esc(g.big)+'</span>':esc(g.big))+
+      (g.unit&&!g.small?'<small style="font-size:11px;display:block;margin-top:-2px">'+
+        esc(g.unit.split(" ")[0])+'</small>':"");
+    r.appendChild(sp); btn.appendChild(r);
+    var n=el("div","n"); n.innerHTML=esc(g.name)+"<br>"+esc(g.date?fmt(g.date):"");
+    btn.appendChild(n);
+    btn.onclick=function(){ go({v:"award", id:g.id}); };
+    b.appendChild(btn); box.appendChild(b);
+  });
+  c.appendChild(box);
+  c.appendChild(el("div","note","Tap any award. "+list.length+" earned so far."));
+  return c;
+}
+
+function viewAward(app, id){
+  var g=null;
+  awardList().forEach(function(a){ if(a.id===id) g=a; });
+  if(!g){ app.appendChild(el("div","empty","Unknown award.")); return; }
+  var stage=el("div","awardstage");
+  var big=el("div","awardbig");
+  big.style.setProperty("--sh",g.sh);
+  function face(cls, inner){
+    var f=el("div","face "+cls);
+    var i=el("div","facein");
+    i.style.background=g.grad;
+    i.style.color=g.dark?"#1C1C1E":"#fff";
+    i.innerHTML=inner;
+    f.appendChild(i);
+    return f;
+  }
+  var front=face("front",
+    '<span>'+(g.small?'<span style="font-size:60px">'+esc(g.big)+'</span>':esc(g.big))+
+    (g.unit?'<small>'+esc(g.unit)+'</small>':"")+'</span>');
+  var backF=face("rev", monogram());
+  /* A real medal's reverse is struck darker than its face. White on bright pink
+     was unreadable; this sinks the ground so the monogram lifts off it. */
+  var ri=backF.querySelector(".facein");
+  ri.style.backgroundImage="linear-gradient(145deg,rgba(0,0,0,.42),rgba(0,0,0,.80) 70%), "+
+    g.grad.replace("linear-gradient(145deg,","linear-gradient(145deg,");
+  ri.style.color="#fff";
+  big.appendChild(front); big.appendChild(backF);
+  stage.appendChild(big);
+  app.appendChild(stage);
+  /* Everything else waits for the medal to finish turning, the way Fitness does it. */
+  var late=el("div","awardlate");
+  var h=el("h1",null,g.name); h.style.textAlign="center"; h.style.margin="0 0 2px";
+  late.appendChild(h);
+  var k=el("div","kick", g.date?("Earned "+fmtY(g.date)):"");
+  k.style.textAlign="center"; late.appendChild(k);
+  if(g.story){
+    var c=el("div","card");
+    var p=el("div","sub",g.story); p.style.fontSize="15px"; c.appendChild(p);
+    late.appendChild(c);
+  }
+  app.appendChild(late);
+  var others=awardList().filter(function(a){ return a.id!==g.id; });
+  if(others.length){
+    var late2=el("div","awardlate");
+    late2.appendChild(el("div","lbl","Other awards"));
+    var box=el("div","rows");
+    others.forEach(function(a){
+      var row=el("button","row");
+      var dt=el("span","dot"); dt.style.background=a.sh; row.appendChild(dt);
+      var m=el("div","m");
+      m.appendChild(el("div","n",a.name));
+      m.appendChild(el("div","s", a.date?fmtY(a.date):""));
+      row.appendChild(m);
+      var v=el("div","v", String(a.big)+(a.unit&&!a.small?" "+a.unit.split(" ")[0]:""));
+      v.style.color=a.sh; row.appendChild(v);
+      var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+      row.onclick=function(){ state.stack[state.stack.length-1]={v:"award",id:a.id,
+          y:state.stack[state.stack.length-1].y};
+        window.scrollTo(0,0); render(); };
+      box.appendChild(row);
+    });
+    app.appendChild(box);
+  }
+}
+
+var VIZ = "bars";
+function tonnageCard(){
+  /* Two controls, and they answer different questions. The Sessions/Best
+     toggle in the header picks WHAT is drawn; the window below it picks WHICH
+     sessions, the same five every other card offers. Keeping them apart is
+     why the window is not crammed into the header row beside the toggle. */
+  var wsel=(state.bodyRange && state.bodyRange.work) || "m";
+  var wcut=cutoffFor(rangeDays(wsel));
+  var every=allWork();
+  var all=every.filter(function(r){ return !wcut || r[0]>=wcut; });
+  if(!all.length) return el("span");
+  var c=el("div","card");
+  var head=cardHead(c,"var(--w3)","Work done",
+                    all.length+(all.length===1?" session":" sessions"));
+  var toggle=el("div","vizrow");
+  [["bars","Sessions"],["rings","Best"]].forEach(function(t){
+    var b=el("button", VIZ===t[0]?"on":"", t[1]);
+    b.onclick=function(){ if(VIZ===t[0]) return; VIZ=t[0]; redraw(); };
+    toggle.appendChild(b);
+  });
+  head.appendChild(toggle);
+  var wseg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", wsel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.work=rg[0];
+      render();
+    };
+    wseg.appendChild(bt);
+  });
+  c.appendChild(wseg);
+  var body=el("div","vizbody");
+  c.appendChild(body);
+  function redraw(){
+    [].slice.call(toggle.querySelectorAll("button")).forEach(function(b,i){
+      b.classList.toggle("on", (i===0) === (VIZ==="bars"));
+    });
+    var fresh=el("div","vizbody");
+    fresh.appendChild(VIZ==="bars" ? barsViz(all, wcut) : ringsViz(wcut));
+    body.replaceWith(fresh);
+    body=fresh;
+  }
+  /* The first draw used to be hardcoded to bars while the toggle above it
+     read the real state, so switching to Best, opening a ring and coming
+     back left "Best" highlighted over a bar chart. Draw what VIZ says. */
+  body.appendChild(VIZ==="bars" ? barsViz(all, wcut) : ringsViz(wcut));
+  return c;
+}
+
+function barsViz(all, cut){
+  var T=D.tonnage||{}, wrap=document.createDocumentFragment();
+  var nRef=all.filter(function(r){ return r[1]==="WR"; }).length;
+  var W=340,H=94,n=all.length;
+  var hi=Math.max.apply(null,all.map(function(r){ return r[2]||0; })) || 1;
+  var bw=Math.max(2.2, Math.min(9,(W-6)/n-2.2)), base=H-28;
+  var s2='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Work done per session">';
+  all.forEach(function(r,i){
+    var x=3+i*((W-6)/n), col=PAL[r[1]]||"#8E8E93";
+    if(r[2]){
+      var h=r[2]/hi*(base-6);
+      s2+='<rect x="'+num(x)+'" y="'+num(base-h)+'" width="'+num(bw)+'" height="'+num(h)+
+          '" rx="'+num(Math.min(bw/2,3))+'" fill="'+col+'"/>';
+    } else {
+      s2+='<rect x="'+num(x)+'" y="'+num(base+3)+'" width="'+num(bw)+'" height="11" rx="'+
+          num(Math.min(bw/2,3))+'" fill="'+col+'"/>';
+    }
+  });
+  s2+='<line x1="3" y1="'+base+'" x2="'+(W-3)+'" y2="'+base+
+      '" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>'+
+      '<text x="'+(W-3)+'" y="'+(base+12)+'" font-size="11" text-anchor="end" fill="'+
+      PAL.WR+'" fill-opacity=".85">reformer</text>'+
+      '<text x="3" y="'+(H-2)+'" font-size="11" fill="currentColor" fill-opacity=".42">'+
+      fmt(all[0][0])+'</text>'+
+      '<text x="'+(W-3)+'" y="'+(H-2)+'" font-size="11" text-anchor="end" '+
+      'fill="currentColor" fill-opacity=".42">'+fmt(all[n-1][0])+'</text></svg>';
+  /* Sum what is drawn. This read the lifetime total, so 28 days of work came
+     out as "17 sessions, 403 tonnes in all" with the 403 covering sixteen
+     months of them. */
+  var tsum=0;
+  all.forEach(function(r){ tsum += r[2]||0; });
+  var sub=el("div","sub", all.length+" sessions, "+
+    (tsum/1000).toFixed(tsum<10000?1:0)+" tonnes"+(cut?"":" in all"));
+  wrap.appendChild(sub);
+  var box=el("div"); box.style.marginTop="8px"; box.innerHTML=s2; wrap.appendChild(box);
+  var leg=el("div","grid"); leg.style.gridTemplateColumns="repeat(4,1fr)";
+  ["W1","W2","W3"].forEach(function(k){
+    var list=((D.tonnage||{}).byWorkout||{})[k];
+    /* The growth figure has to be growth across the window drawn, not across
+       the whole record sitting under a button that says 28 days. */
+    if(cut) list=(list||[]).filter(function(x){ return x[0]>=cut; });
+    if(!list||list.length<3) return;
+    var f=list[0][1], l=list[list.length-1][1];
+    var cell=el("div");
+    var v=el("div","v rnd",(l/1000).toFixed(1)+"t"); v.style.color=PAL[k];
+    v.style.fontSize="20px"; cell.appendChild(v);
+    cell.appendChild(el("div","l",(D.workoutNames[k]||k).split(",")[0]+", "+
+      (f? (l/f-1>=0?"+":"")+Math.round((l/f-1)*100)+"%" : "")));
+    leg.appendChild(cell);
+  });
+  if(nRef){
+    var cell=el("div");
+    var v=el("div","v rnd",String(nRef)); v.style.color=PAL.WR; v.style.fontSize="20px";
+    cell.appendChild(v);
+    cell.appendChild(el("div","l","Reformer, springs"));
+    leg.appendChild(cell);
+  }
+  wrap.appendChild(leg);
+  wrap.appendChild(el("div","note",
+    "Each bar is one session, coloured by workout. The green markers below the line are the "+
+    nRef+" reformer sessions: springs, not kilos, so no tonnage figure rather than an invented "+
+    "one. Carries and the sled count as load times laps. Bodyweight work counts as nothing."));
+  var d2=el("div"); d2.appendChild(wrap); return d2;
+}
+
+/* Percent of best draws nothing but full rings: 28 of 29 lifts are at their
+   heaviest ever, because the loads have only ever gone up. Growth is the measure
+   that actually varies, 0% to 250%, so each ring is this lift's increase against
+   the biggest increase in the programme. A full ring is the top gainer. */
+function ringsViz(cut){
+  var ex=D.ex||{}, items=[];
+  Object.keys(ex).forEach(function(k){
+    var e=ex[k], ses=e[8]||[];
+    if(ses.length<3 || e[0]==="reformer" || e[0]==="mob") return;
+    /* Honour the window the reader picked. Drawn over everything while the
+       button said 28 days, this would show a lifetime best under a month's
+       heading, which is the fault the Body card had this afternoon. */
+    if(cut) ses=ses.filter(function(x){ return x[0]>=cut; });
+    if(ses.length<3) return;
+    var vals=ses.map(function(s){ return s[1]; })
+                .filter(function(v){ return typeof v==="number" && v>0; });
+    if(vals.length<3) return;
+    var first=vals[0], cur=vals[vals.length-1], best=Math.max.apply(null,vals);
+    if(!first) return;
+    items.push({ key:k, name:e[1], unit:e[2]||"", first:first, cur:cur, best:best,
+                 growth:cur/first-1, atBest:cur>=best, cat:e[0] });
+  });
+  if(!items.length) return el("div","empty","Not enough history yet.");
+  items.sort(function(a,b){ return b.growth-a.growth; });
+  var top=items[0].growth || 1;
+  var shown=items.slice(0,12);
+  var atBest=items.filter(function(i){ return i.atBest; }).length;
+
+  var wrap=document.createDocumentFragment();
+  wrap.appendChild(el("div","sub","Growth since the first recorded load. "+atBest+
+    " of "+items.length+" lifts are at their heaviest ever."));
+  var grid=el("div","ringgrid");
+  shown.forEach(function(it,i){
+    var meta=(D.cats||{})[it.cat]||{color:"#8E8E93"};
+    var R=30, C=2*Math.PI*R, pct=Math.max(.02, it.growth/top);
+    var cell=el("button","rg");
+    cell.style.cssText="background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit";
+    cell.innerHTML='<svg viewBox="0 0 78 78" role="img" aria-label="'+esc(it.name)+', up '+
+      Math.round(it.growth*100)+' percent"><circle cx="39" cy="39" r="'+R+
+      '" fill="none" stroke="var(--card2)" stroke-width="9"/>'+
+      '<circle cx="39" cy="39" r="'+R+'" fill="none" stroke="'+meta.color+
+      '" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+' '+
+      C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+
+      '" transform="rotate(-90 39 39)" style="transition:stroke-dashoffset .9s '+
+      'cubic-bezier(.22,1,.36,1)"/>'+
+      '<text x="39" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="'+
+      meta.color+'" font-family="-apple-system,SF Pro Rounded,system-ui">+'+
+      Math.round(it.growth*100)+'</text></svg>'+
+      '<div class="nm">'+esc(it.name)+'<br>'+esc(it.first+" to "+it.cur+" "+it.unit)+'</div>';
+    cell.onclick=function(){ go({v:"exercise", id:it.key}); };
+    grid.appendChild(cell);
+    setTimeout(function(){
+      var c2=cell.querySelectorAll("circle")[1];
+      if(c2) c2.setAttribute("stroke-dashoffset",(C*(1-pct)).toFixed(1));
+    }, 60+i*45);
+  });
+  wrap.appendChild(grid);
+  wrap.appendChild(el("div","note",
+    "Each ring is that lift's percentage increase measured against the biggest increase in the "+
+    "programme, so a full ring is my strongest gainer rather than a target I invented. The "+
+    "number in the middle is the increase itself. Percent of personal best is not shown because "+
+    "nearly every lift is at its best, which would draw twelve identical full rings. Tap any "+
+    "ring for its history."));
+  var d2=el("div"); d2.appendChild(wrap); return d2;
+}
+</script>
+<script>
+/* ---------------------------------------------------------- PROGRAMS tab */
+function viewPrograms(app){
+  app.appendChild(el("h1",null,"Programs"));
+  var nx=nextSession();
+  app.appendChild(el("div","kick", nx ? ("Next: "+nx.p.name+", "+
+    (nx.days===0?"today":nx.days===1?"tomorrow":DAY[nx.when.getDay()])+" "+nx.p.time)
+    : "Four programs"));
+  var seg=el("div","seg");
+  (D.programs||[]).forEach(function(p){
+    var b=el("button",state.seg===p.id?"on":"",p.tab||p.name);
+    /* no per-programme tint here: the pill shows the selection, as in iOS */
+    b.onclick=function(){ state.seg=p.id; render(); };
+    seg.appendChild(b);
+  });
+  app.appendChild(seg);
+  var p=(D.programs||[]).filter(function(x){return x.id===state.seg;})[0];
+  if(!p){ app.appendChild(el("div","empty","No program.")); return; }
+  var col=PAL[p.id]||"#8E8E93";
+
+  function headCard(){
+    var head=el("div","card glow");
+    head.style.setProperty("--g","rgba(250,17,79,.26)");
+    cardHead(head,col,p.name,p.day+" "+p.time);
+    var t=el("div","hero rnd"); t.style.cssText="font-size:var(--t-title3);line-height:var(--lh-title3);letter-spacing:var(--tr-title3)";
+    t.textContent=p.sub; head.appendChild(t);
+    head.appendChild(el("div","sub","Card issued "+p.card+". "+esc(D.ep||"")));
+    return head;
+  }
+
+  /* Each main-set row is [name, sets x reps, load, note, exerciseKey]; warm-up and
+     cool-down rows are [name, detail, load]. Supersets are index pairs into rows
+     and are drawn joined, because on the card they are bracketed together. */
+  function exRow(r, col, keyIdx, inSuperset){
+    var key = r[keyIdx] || exKeyByName(r[0]);
+    /* Warm-up and cool-down rows carry their key at index 3 and have no
+       separate note column, so index 3 must not be read as a note. */
+    var keyAt3 = (keyIdx === 3);
+    var row = el(key ? "button" : "div", key ? "row" : "row flat");
+    var m = el("div","m");
+    var isRef = /reformer/i.test(p.name), sline = null, name = r[0], tail = "";
+    /* A name too long for a line even on its own keeps its setup after the last
+       comma, moved down beside the prescription. Nothing is dropped. */
+    var comma = name.lastIndexOf(", ");
+    if(isRef && name.length > 40 && comma > 0){
+      tail = ", " + name.slice(comma + 2); name = name.slice(0, comma);
+    }
+    m.appendChild(el("div","n", name));
+    /* The prescription is what he reads mid-session; the note is reference.
+       Running them together in one line made rows one to four lines deep at
+       random. Split, with the note clamped to a single line. Nothing is lost:
+       the full note is on the exercise page this row opens. */
+    /* The prescription only. T.B.'s notes run from "No pause" to four lines
+       about where the dumbbell sits, and putting them here made rows 66 to
+       136px tall; clamping them to one line evened the rows but clipped the
+       text, which audit_ui.py refuses, correctly. The note is on the exercise
+       page, in full. The chevron says it is there. */
+    if(r[1]){
+      var txt = String(r[1]), cut = txt.indexOf(". ");
+      var pre = cut > 0 ? txt.slice(0, cut) : txt;
+      sline = el("div","s");
+      sline.appendChild(el("span",null, pre + tail));
+      sline.title = txt;
+      m.appendChild(sline);
+    }
+    row.appendChild(m);
+    if(r[2] && r[2] !== "-"){
+      var cell = loadCell(r[2], col);
+      /* Reformer names and spring settings are both long, and side by side the
+         name wrapped and the row grew to 88px. The springs sit on the second
+         line instead, so the name has the whole width. */
+      if(isRef && sline){ sline.classList.add("two"); sline.appendChild(cell); }
+      else row.appendChild(cell);
+    }
+    if(key){
+      var ch = el("span","chev"); ch.textContent = "\u203A"; row.appendChild(ch);
+      row.onclick = function(){ go({v:"exercise", id:key}); };
+    }
+    return row;
+  }
+
+  function warmSec(){
+    if(!(p.warm && p.warm.length)) return null;
+    var out=[el("div","lbl","Warm-up")];
+    var wbox = el("div","rows");
+    p.warm.forEach(function(r){ wbox.appendChild(exRow(r, col, 3)); });
+    out.push(wbox); return out;
+  }
+
+  function mainSec(){
+    if(!(p.rows && p.rows.length)) return null;
+    var out=[el("div","lbl","Main set")];
+    var inSuper = {}, lastGroup = null, openGroup = null;
+    (p.supersets||[]).forEach(function(pair, n){
+      pair.forEach(function(i){ inSuper[i] = n; });
+    });
+    var box = el("div","rows");
+    p.rows.forEach(function(r, i){
+      var g = inSuper[i];
+      if(g !== lastGroup){
+        openGroup = null;
+        if(g !== undefined){
+          openGroup = el("div");
+          openGroup.style.cssText = "border-left:3px solid "+col+";margin:0 0 0 0";
+          var tag = el("div","s","SUPERSET");
+          tag.style.cssText = "font-size:11px;font-weight:800;letter-spacing:.08em;color:"+col+
+            ";padding:8px 15px 0";
+          openGroup.appendChild(tag);
+          box.appendChild(openGroup);
+        }
+        lastGroup = g;
+      }
+      (openGroup || box).appendChild(exRow(r, col, 4, g !== undefined));
+    });
+    out.push(box); return out;
+  }
+
+  function coolSec(){
+    if(!(p.cool && p.cool.length)) return null;
+    var out=[el("div","lbl","Cool-down")];
+    var cbox = el("div","rows");
+    p.cool.forEach(function(r){ cbox.appendChild(exRow(r, col, 3)); });
+    out.push(cbox); return out;
+  }
+
+  sections(app, "programs", [
+    { key:"head", label:"Program heading", build:headCard },
+    { key:"pdf",  label:"PDF",             build:function(){ return reportsCard(p.id); } },
+    { key:"warm", label:"Warm-up",         build:warmSec },
+    { key:"main", label:"Main set",        build:mainSec },
+    { key:"cool", label:"Cool-down",       build:coolSec }
+  ]);
+
+  app.appendChild(srcNote("Tap any exercise for its full history. Loads are what I am "+
+    "currently prescribed, from the newest card."));
+}
+
+/* ------------------------------------------------------------------ PDFs */
+/* PDFs made on every build, for T.B., S.C. or anyone David sends here.
+   On a phone they go to the share sheet, which offers Save to Files, Print and
+   Mail. That matters most from the Home Screen icon: opening a PDF there fills
+   the app with no way back. On a computer they download. Inside Claude the
+   page can do neither, so the row opens the copy on GitHub. */
+var LIVE="https://mcdonalddavid-png.github.io/training/";
+function pdfHere(){
+  return /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+}
+function getPdf(r, status){
+  var url="pdf/"+r.file+"?v="+encodeURIComponent(r.stamp);
+  if(!pdfHere()){ window.open(LIVE+url, "_blank", "noopener"); return; }
+  status.textContent="Getting it ready";
+  fetch(url).then(function(x){
+    if(!x.ok) throw new Error("missing");
+    return x.blob();
+  }).then(function(b){
+    var f=new File([b], r.name, {type:"application/pdf"});
+    var phone=window.matchMedia && matchMedia("(pointer:coarse)").matches;
+    if(phone && navigator.canShare && navigator.canShare({files:[f]}))
+      return navigator.share({files:[f]}).then(function(){ status.textContent=r.sub; });
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(b); a.download=r.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 60000);
+    status.textContent="Downloaded";
+  }).catch(function(e){
+    /* Closing the share sheet is a choice, not a fault. */
+    status.textContent=(e && e.name==="AbortError") ? r.sub :
+      "Could not get it. Check the connection and tap again.";
+  });
+}
+function reportsCard(only){
+  var list=(D.reports||[]).filter(function(r){ return only ? (r.id===only && !r.today) : r.today; });
+  if(!list.length) return null;
+  var c=el("div","card");
+  cardHead(c,"#40C8E0", only?"PDF":"Reports","A4");
+  var rs=el("div");
+  list.forEach(function(r){
+    var row=el("button","pdfrow"), m=el("div","m");
+    m.appendChild(el("div","n", r.title));
+    var s=el("div","s", r.sub); s.setAttribute("aria-live","polite"); m.appendChild(s);
+    row.appendChild(m);
+    var ic=el("span","pdfic");
+    ic.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" '+
+      'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M12 15V3.5M8.3 7 12 3.3 15.7 7M7.5 10.5H6.2A1.7 1.7 0 0 0 4.5 12.2v6.6a1.7 1.7 0 0 0 '+
+      '1.7 1.7h11.6a1.7 1.7 0 0 0 1.7-1.7v-6.6a1.7 1.7 0 0 0-1.7-1.7h-1.3"/></svg>';
+    row.appendChild(ic);
+    row.onclick=function(){ getPdf(r, s); };
+    rs.appendChild(row);
+  });
+  c.appendChild(rs);
+  return c;
+}
+
+/* ---------------------------------------------------------- SESSIONS tab */
+function viewSessions(app){
+  app.appendChild(el("h1",null,"Sessions"));
+  var list=allSessions(), rec=list.filter(function(x){return x.state==="recorded";});
+  var man=list.filter(function(x){return x.state==="manual";}).length;
+  app.appendChild(el("div","kick", rec.length+" watch recorded"+
+    (man?", "+man+" by hand":"")+", "+list.length+" in all"));
+
+  function summaryCard(){
+    if(!rec.length) return null;
+    /* This card had no name: "Across 55 recorded" was sitting in the title
+       slot doing a caption's job, and there was no window control either.
+       David found it on 28 Dec 2026.
+
+       The name is the honest one. Every figure here comes from a watch
+       record, which is why the count is 55 and not the 66 sessions he has
+       done: the eight he entered by hand carry no heart rate and no calories.
+       Naming it after the source explains its own subtitle. */
+    var ssel=(state.bodyRange && state.bodyRange.watch) || "m";
+    var scut=cutoffFor(rangeDays(ssel));
+    var win=rec.filter(function(x){ return !scut || x.date>=scut; });
+    if(!win.length) return null;
+    var sum=el("div","card glow"); sum.style.setProperty("--g","rgba(122,92,255,.3)");
+    /* Both halves of this count come from the same window, or it reads as
+       "15 of 66" over 28 days and compares a month with sixteen months. */
+    var inWin=list.filter(function(x){ return !scut || x.date>=scut; });
+    cardHead(sum,"var(--w3)","What the watch saw",
+             win.length+" of "+inWin.length+" sessions");
+    var sseg=el("div","seg");
+    RANGES.forEach(function(rg){
+      var bt=el("button", ssel===rg[0]?"on":"", rg[1]);
+      bt.onclick=function(){
+        state.bodyRange=state.bodyRange||{};
+        state.bodyRange.watch=rg[0];
+        render();
+      };
+      sseg.appendChild(bt);
+    });
+    sum.appendChild(sseg);
+    var kc=0,mn=0,pk=0;
+    win.forEach(function(x){ kc+=x.w.activeKcal; mn+=x.w.minutes;
+      pk=Math.max(pk,x.w.maxHR); });
+    sum.appendChild(statGrid([[Math.round(mn/60)+" h","training time"],
+      [kc.toLocaleString(),"kcal active"],[pk,"highest bpm"]],"var(--w3)"));
+    return sum;
+  }
+
+  /* The same five windows as everywhere else, opening at 28 days. A window is
+     one run of rows, newest first. Year and All time are too long to read as
+     one run, so those two and only those break up by month. The cutoff is the
+     one the cards above use, so the counts agree. David, 31 Dec 2026. */
+  function listSec(){
+  var lsel=(state.bodyRange && state.bodyRange.sessionList) || "m";
+  var lcut=cutoffFor(rangeDays(lsel));
+  var shown=list.filter(function(x){ return !lcut || x.date>=lcut; });
+  var out=[el("div","lbl","Session list")];
+  var lseg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", lsel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.sessionList=rg[0];
+      render();
+    };
+    lseg.appendChild(bt);
+  });
+  out.push(lseg);
+  if(!shown.length){
+    out.push(el("div","empty","No sessions in this window."));
+    return out;
+  }
+  function rowsFor(items){
+    var box=el("div","rows");
+    items.forEach(function(x){
+      var i=list.indexOf(x), older=list[i+1], p=phaseAt(x.date);
+      box.appendChild(sessionRow(x));
+      if(!p || !older || phaseAt(older.date)===p) return;
+      var q=el("div","phcut","\u2191 "+p.name+" began "+fmt(p.from));
+      q.style.color=PHCOL[p.kind]; q.style.background=PHCOL[p.kind]+"24";
+      box.appendChild(q);
+    });
+    return box;
+  }
+  if(lcut && rangeDays(lsel)<365){ out.push(rowsFor(shown)); return out; }
+  var byMonth={};
+  shown.forEach(function(x){ (byMonth[x.date.slice(0,7)] = byMonth[x.date.slice(0,7)]||[]).push(x); });
+  Object.keys(byMonth).sort().reverse().forEach(function(m){
+    var dd=d(m+"-01");
+    out.push(el("div","lbl",MON[dd.getMonth()]+" "+dd.getFullYear()));
+    out.push(rowsFor(byMonth[m]));
+  });
+  return out;
+  }
+
+  function sessionRow(x){
+      var row=el(x.w?"button":"div", x.w?"row":"row flat");
+      var dt=el("span","dot"); dt.style.background=x.state==="missed"?"var(--sec)":colFor(x.program);
+      dt.style.cssText+=";width:10px;height:10px";
+      row.appendChild(dt);
+      var m2=el("div","m");
+      m2.appendChild(el("div","n",fmtFull(x.date)));
+      var ton=tonFor(x.date,x.program);
+      m2.appendChild(el("div","s", pshort(x.program)+
+        (x.w?", "+x.w.minutes+" min":"")+(ton?", "+(ton/1000).toFixed(1)+" t":"")+
+        (x.state==="manual"?", by hand":"")));
+      row.appendChild(m2);
+      if(x.w){
+        var sp=el("span"); sp.style.cssText="flex:0 0 68px";
+        sp.innerHTML=spark(x.w.trace.map(function(p,i){return [i,p[1]];}),"var(--w1)");
+        row.appendChild(sp);
+        var v=el("div","v",x.w.maxHR+""); v.style.color="var(--w1)"; row.appendChild(v);
+        var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+        row.onclick=function(){ go({v:"session",id:x.date+"|"+x.program}); };
+      } else {
+        row.appendChild(el("span","pill"+(x.state==="missed"||x.before?"":" warn"),
+          x.state==="missed"?"Missed":(x.before?"Not exported":"No watch")));
+      }
+      return row;
+  }
+
+  sections(app, "sessions", [
+    { key:"phase",   label:"Phase",    build:phaseLine },
+    { key:"summary", label:"Totals",   build:summaryCard },
+    { key:"effort",  label:"Effort",   build:effortCard },
+    { key:"list",    label:"Sessions", build:listSec }
+  ]);
+  app.appendChild(srcNote("Missed means I was not there. No watch means I trained but the watch "+
+    "was not started. By hand means I logged the start and finish in Health "+
+    "myself, so the heart rate is backfilled rather than measured through the session. Not exported means the session is older than the health exports I hold, so the watch data exists but has not been sent to me yet. Watch data runs to "+
+    (D.currentTo?fmtY(D.currentTo):"nothing yet")+"."));
+}
+
+function viewSession(app,id){
+  var parts=id.split("|"), date=parts[0], prog=parts[1];
+  var w=null;
+  (D.workouts||[]).forEach(function(x){ if(x.date===date&&x.program===prog) w=x; });
+  app.appendChild(el("h1",null,fmtFull(date)));
+  app.appendChild(el("div","kick", pshort(prog)+(w?", "+w.start+" to "+w.end:"")));
+  /* Above the watch check, so a session with no watch data still shows them. */
+  var nc=notesCard(notesWhere(function(n){
+      return n.date===date && pshort(n.program)===pshort(prog); }),
+    function(n){ return n.exercise||"Whole session"; },
+    function(n){ var k=n.exercise&&exKeyByName(n.exercise);
+      return k?{v:"exercise",id:k}:null; });
+  if(nc) app.appendChild(nc);
+  if(!w){ app.appendChild(el("div","empty","No watch data for this session.")); return; }
+  if(w.manual){ var mn=el("div","empty");
+    mn.textContent="Added by hand in Health. The heart rate below is Apple's "+
+      "background wrist readings across that window, not continuous workout "+
+      "sampling, and the calorie figure is an estimate from the activity type.";
+    app.appendChild(mn); }
+  var col=colFor(prog,date);
+
+  var c=el("div","card glow"); c.style.setProperty("--g","rgba(250,17,79,.34)");
+  cardHead(c,"var(--w1)","Heart rate",w.minutes+" min");
+  var hero=el("div","hero rnd"); hero.style.color="var(--w1)";
+  var hv=el("span"); hero.appendChild(hv); hero.appendChild(el("small",null,"peak bpm"));
+  c.appendChild(hero);
+  c.appendChild(chart({points:w.trace, numericX:true, color:"var(--w1)", height:132,
+    bands:true, basis:w.zoneBasis, markPeak:true, dots:false, unit:"bpm",
+    label:"Heart rate through the session"}));
+  c.appendChild(statGrid([[w.avgHR,"average"],[w.minHR,"lowest"],
+    [Math.round(w.maxHR/((w.zoneBasis&&w.zoneBasis.hrmax)||D.hrmax)*100)+"%",
+     "of age max"]],"var(--fg)"));
+  /* What the watch actually recorded, both of it. The peak is Apple's own
+     workout maximum, taken from full-resolution beat data that never reaches
+     this export; the sustained figure is the highest one-minute sample in the
+     trace above, which is the highest number on this page you can point at.
+     In 58 of 60 sessions they differ, median 7 bpm. Both shown, neither moves
+     the ceiling: David's call, 27 Dec 2026, after we argued about whether a
+     single reading should. */
+  if(w.observed && w.observed.sustained){
+    c.appendChild(statGrid([[w.observed.reported,"peak, instant"],
+      [w.observed.sustained,"peak, held a minute"],
+      [(w.observed.gap!=null?w.observed.gap:"\u2013"),"bpm apart"]],"var(--sec)"));
+  }
+  if(D.observedPeaks && D.observedPeaks.peak){
+    var _op=D.observedPeaks, _r=el("div","rows");
+    [["Highest recorded", _op.peak],["Highest held a minute", _op.sustained]]
+      .forEach(function(x){
+        if(!x[1]) return;
+        var row=el("div","row flat"), m=el("div","m");
+        m.appendChild(el("div","n",x[0]));
+        m.appendChild(el("div","s",fmtFull(x[1][1])+", "+pshort(x[1][2])));
+        row.appendChild(m);
+        var v=el("div","v",x[1][0]+" bpm"); v.style.color="var(--w1)";
+        row.appendChild(v); _r.appendChild(row);
+      });
+    c.appendChild(el("div","lbl","What the watch has actually seen"));
+    c.appendChild(_r);
+  }
+  c.appendChild(el("div","note",D.hrmaxNote));
+  app.appendChild(c);
+  setTimeout(function(){ countUp(hv,w.maxHR,""); },60);
+
+  /* zones */
+  var tot=w.belowZ1||0; for(var z in w.zones) tot+=w.zones[z];
+  var cz=el("div","card");
+  cardHead(cz,"var(--good)","Time in zones",tot+" min");
+  if(w.belowZ1) cz.appendChild(zoneRow("Rest",w.belowZ1,tot,"var(--sec)"));
+  ZONE.forEach(function(z){ cz.appendChild(zoneRow(z[0],w.zones[z[0]]||0,tot,z[3])); });
+  app.appendChild(cz);
+
+  /* My own rating of the session, which is not an energy figure and does not
+     belong in a card about calories. David could not find it on 28 Dec 2026
+     because it was the third tile in "Energy and recovery", and an unrated
+     session read "0 effort score", which says I rated it nothing rather than
+     that I never rated it. */
+  var ce2=el("div","card");
+  var _rated=(D.workouts||[]).filter(function(x){ return x.matched && x.effort; });
+  if(w.effort){
+    cardHead(ce2,"var(--w2)","My effort","1 to 10, rated in Health");
+    var eh=el("div","hero rnd"); eh.style.color="var(--w2)";
+    eh.textContent=String(w.effort);
+    eh.appendChild(el("small",null,"out of 10"));
+    ce2.appendChild(eh);
+    var same=_rated.filter(function(x){ return x.effort===w.effort; });
+    var tonNow=tonFor(date,prog);
+    var tons=same.map(function(x){ return tonFor(x.date,x.program)||0; })
+                 .filter(Boolean);
+    var bits=[];
+    bits.push("One of "+same.length+" session"+(same.length===1?"":"s")+
+              " I have rated "+w.effort+", out of "+_rated.length+" rated.");
+    if(tonNow && tons.length>1){
+      bits.push("The work under that same rating runs from "+
+        (Math.min.apply(null,tons)/1000).toFixed(1)+" to "+
+        (Math.max.apply(null,tons)/1000).toFixed(1)+" tonnes. This one was "+
+        (tonNow/1000).toFixed(1)+".");
+    }
+    ce2.appendChild(el("div","note", bits.join(" ")));
+  } else {
+    cardHead(ce2,"var(--sec)","My effort","not rated");
+    var em=el("div","empty");
+    em.textContent = (prog==="Reformer")
+      ? "I did not rate this one. Reformer carries no load figures at all, so "+
+        "my own rating is the only progression measure this session can ever "+
+        "have."
+      : "I did not rate this one in Health.";
+    ce2.appendChild(em);
+  }
+  app.appendChild(ce2);
+
+  /* energy + recovery */
+  var ce=el("div","card");
+  cardHead(ce,"var(--w2)","Energy and recovery",null);
+  var items=[[w.activeKcal,"kcal active"],[w.totalKcal,"kcal total"]];
+  ce.appendChild(statGrid(items,"var(--w2)"));
+  if(w.tail&&w.tail.length>2){
+    ce.appendChild(chart({points:w.tail, numericX:true, color:"var(--good)", height:84,
+      dots:false, unit:"bpm", label:"Recovery after the session", pad:false}));
+  }
+  var bits=[];
+  if(w.appleRecovery) bits.push("Apple's cardio recovery that day was "+w.appleRecovery+
+    " bpm in the first minute.");
+  if(w.setDrop) bits.push("Between sets the rate fell "+w.setDrop+" bpm on average across "+
+    w.setPeaks+" peaks.");
+  if(w.reserve) bits.push("The peak used "+w.reserve+"% of the span between that morning's "+
+    "resting rate and "+((w.zoneBasis&&w.zoneBasis.hrmax)||D.hrmax)+".");
+  if(w.zoneBasis && w.zoneBasis.rhr) bits.push("Zones are Karvonen, set for this "+
+    "session against a resting rate of "+w.zoneBasis.rhr+" bpm and a ceiling of "+
+    w.zoneBasis.hrmax+", so an older session is judged on the resting rate he had "+
+    "then. The ceiling is estimated from his age, not measured.");
+  bits.push("The recovery curve starts when the watch stopped, not at the last rep.");
+  ce.appendChild(el("div","note",bits.join(" ")));
+  app.appendChild(ce);
+
+  /* how I came in */
+  var cc=w.came||{};
+  if(cc.rhr||cc.hrv||cc.sleep){
+    var ci=el("div","card");
+    cardHead(ci,"var(--w3)","How I came in","that morning");
+    var g=[];
+    if(cc.sleep!=null) g.push([cc.sleep+" h","slept"]);
+    if(cc.rhr!=null) g.push([cc.rhr,"resting bpm"]);
+    if(cc.hrv!=null) g.push([cc.hrv,"HRV ms"]);
+    ci.appendChild(statGrid(g,"var(--w3)"));
+    app.appendChild(ci);
+  }
+
+  /* And what followed it. Training and recovery sat in the same spreadsheet
+     for four months without a line between them; this is that line, kept
+     deliberately small. The next morning's figures against David's own 28-day
+     median at the time, and nothing else: no trend, no verdict, no warning.
+     Tested across 47 sessions on 26 Dec 2026 and there is no signal worth
+     drawing, and a chart of noise would be worse than no chart. He knows
+     whether the night before was Christmas; the page does not. */
+  var nd=w.nextDay;
+  if(nd && (nd.hrv||nd.rhr)){
+    var cn=el("div","card");
+    cardHead(cn,"var(--wr)","The morning after","next day");
+    var gn=[];
+    if(nd.hrv) gn.push([nd.hrv.v, "HRV ms"+(nd.hrv.d!=null
+      ? " ("+(nd.hrv.d>0?"+":"")+nd.hrv.d+")" : "")]);
+    if(nd.rhr) gn.push([nd.rhr.v, "resting bpm"+(nd.rhr.d!=null
+      ? " ("+(nd.rhr.d>0?"+":"")+nd.rhr.d+")" : "")]);
+    cn.appendChild(statGrid(gn,"var(--wr)"));
+    var rvt=D.restVsTraining||{};
+    var basisN=(nd.hrv&&nd.hrv.n)||(nd.rhr&&nd.rhr.n)||0;
+    var noteBits=["In brackets, against my own mornings after a REST day over "+
+      "the previous 90"+(basisN?" ("+basisN+" of them)":"")+". Those are the "+
+      "control: comparing a morning after training against a pool that is "+
+      "part post-training buries the thing it is looking for."];
+    if(rvt.hrv && rvt.rhr){
+      noteBits.push("Across the whole record my HRV after a session runs "+
+        rvt.hrv.training+" against "+rvt.hrv.rest+" after a rest day ("+
+        rvt.hrv.nT+" and "+rvt.hrv.nR+" mornings), and resting heart rate "+
+        rvt.rhr.training+" against "+rvt.rhr.rest+". So training barely shows "+
+        "up in either overnight, and one morning is still one morning: a late "+
+        "meal or a bad night moves these more than a session does.");
+    }
+    cn.appendChild(el("div","note", noteBits.join(" ")));
+    app.appendChild(cn);
+  }
+
+  /* The whole session, each row tappable. This used to show the main set
+     alone, which hid the warm-up and cool-down entirely: David, 24 Dec 2026,
+     they are a big part of a session and are treated like everything else. */
+  var work=(D.sessionWork||{})[date]||{};
+  var all=(work[prog]||[]);
+  var SECS=[["WARM-UP","Warm-up"],["MAIN SET","Main set"],["COOL-DOWN","Cool-down"]];
+  var shown=0;
+  SECS.forEach(function(sec){
+    var rows=all.filter(function(r){ return r.section===sec[0]; });
+    if(!rows.length) return;
+    shown+=rows.length;
+    app.appendChild(el("div","lbl",sec[1]));
+    var box=el("div","rows");
+    rows.forEach(function(r){
+      var key=exKeyByName(r.ex);
+      var row=el(key?"button":"div",key?"row":"row flat");
+      var m=el("div","m");
+      m.appendChild(el("div","n",r.ex));
+      m.appendChild(el("div","s",(r.sets&&r.sets!=="-"?r.sets+" \u00D7 ":"")+(r.reps||"")));
+      row.appendChild(m);
+      if(r.load&&r.load!=="-") row.appendChild(loadCell(r.load, col));
+      if(key){ var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+        row.onclick=function(){ go({v:"exercise",id:key}); }; }
+      box.appendChild(row);
+    });
+    app.appendChild(box);
+  });
+  if(shown){
+    var ton=tonFor(date,prog);
+    if(ton) app.appendChild(el("div","note",
+      "Work done this session: "+ton.toLocaleString()+" kg, which is load "+
+      "times reps, warm-up and cool-down included. Carries are counted too, "+
+      "in their own column: a sled push or farmers carry is load times "+
+      "distance, so adding it to a reps total would give a number that means "+
+      "nothing. Push-ups and planks carry no load on the card, so there is no "+
+      "figure to multiply. They are work. They are just not in this total."));
+  }
+}
+function zoneRow(name,mins,total,col){
+  var r=el("div","zr");
+  var n=el("span","zn",name); n.style.color=col; r.appendChild(n);
+  var bar=el("span","zb"); var i=el("i");
+  i.style.cssText="width:"+(total?Math.round(mins/total*100):0)+"%;background:"+col;
+  bar.appendChild(i); r.appendChild(bar);
+  r.appendChild(el("span","zv",mins+" min"));
+  return r;
+}
+</script>
+<script>
+/* -------------------------------------------------------------- BODY tab */
+/* Flares. What actually changes what David does: a sore patellar tendon moves
+   his training more than any number on this page. Reported by exception and
+   never inferred, so an empty list means he has not reported one, not that
+   nothing hurts. */
+function effortCard(){
+  /* David has been rating sessions in Apple Health since 21 Sep 2026 and the
+     build ignored the field entirely: 34 ratings sitting in health_store.json
+     and nothing on any screen. He pointed that out on 28 Dec 2026.
+
+     This card does not simply display them. Half of his ratings are a 10, and
+     the tonnage under those tens runs from 5.5 to 14.1 tonnes, so a 10
+     currently means "I trained" rather than "that was everything". A number
+     that cannot distinguish a 5.5 tonne session from a 14.1 tonne one carries
+     almost nothing, so the card says so while it is true and stops saying it
+     once the spread returns. */
+  /* A window, the same five everywhere else offers, defaulting to 28 days.
+     This card went out on 28 Dec 2026 with no range control at all, which is
+     the fault David found on the blood pressure card the day before. The
+     reconciliation check could not see it: it compares the controls that
+     exist, so a card with none is invisible to it. Over all time the ratings
+     are dominated by September, when a 10 meant "I trained"; over 28 days he
+     can see whether the anchored scale is taking. */
+  var sel=(state.bodyRange && state.bodyRange.effort) || "m";
+  var cut=cutoffFor(rangeDays(sel));
+  var all=(D.workouts||[]).filter(function(w){ return w.matched; });
+  if(!all.length) return null;
+  var ws=all.filter(function(w){ return !cut || w.date>=cut; });
+  if(!ws.length) return null;
+  var rated=ws.filter(function(w){ return w.effort; });
+  if(!rated.length) return null;
+
+  var tens=rated.filter(function(w){ return w.effort>=10; }).length;
+  var top=rated.filter(function(w){ return w.effort>=8; }).length;
+  var sat=rated.length>=8 && top/rated.length>0.75;
+
+  var c=el("div","card");
+  cardHead(c, sat?"var(--warn)":"var(--good)", "Effort",
+           rated.length+" of "+ws.length+" rated");
+  var seg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", sel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.effort=rg[0];
+      render();
+    };
+    seg.appendChild(bt);
+  });
+  c.appendChild(seg);
+
+  var hero=el("div","hero rnd");
+  hero.style.color = sat?"var(--warn)":"var(--good)";
+  hero.textContent = Math.round(100*rated.length/ws.length)+"%";
+  hero.appendChild(el("small",null,"of sessions carry a rating"));
+  c.appendChild(hero);
+
+  /* The spread, which is the whole point: a column per value 1 to 10. */
+  var counts=[];
+  for(var i=1;i<=10;i++) counts.push(rated.filter(function(w){
+    return Math.round(w.effort)===i; }).length);
+  var most=Math.max.apply(null,counts)||1;
+  var bars=el("div","bars");
+  counts.forEach(function(n,ix){
+    var col=el("div","barcol");
+    var fill=el("div","barfill");
+    fill.style.height=Math.round(100*n/most)+"%";
+    fill.style.background = (ix+1)>=8 ? (sat?"var(--warn)":"var(--good)") : "var(--tint)";
+    col.appendChild(fill);
+    col.appendChild(el("div","barlab", String(ix+1)));
+    if(n) col.appendChild(el("div","barn", String(n)));
+    bars.appendChild(col);
+  });
+  c.appendChild(bars);
+
+  /* Sessions with no rating at all, newest first. The reformer is the one
+     that matters: springs do not convert to kilograms, so effort is the only
+     progression measure that session can ever have. */
+  var un=ws.filter(function(w){ return !w.effort; });
+  var unRef=un.filter(function(w){ return w.program==="Reformer"; }).length;
+  if(un.length){
+    var rs=el("div","rows");
+    un.slice(-4).reverse().forEach(function(w){
+      var row=el("button","row"), m=el("div","m");
+      m.appendChild(el("div","n", fmtFull(w.date)));
+      m.appendChild(el("div","s", pshort(w.program)+", not rated"));
+      row.appendChild(m);
+      var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+      row.onclick=function(){ go({v:"session", id:w.date+"|"+w.program}); };
+      rs.appendChild(row);
+    });
+    c.appendChild(rs);
+  }
+
+  var note = sat
+    ? ("Half of these are a 10, and the tonnage under my tens runs from "+
+       (Math.min.apply(null, rated.filter(function(w){return w.effort>=10;})
+          .map(function(w){ return tonFor(w.date,w.program)||0; })
+          .filter(Boolean))/1000).toFixed(1)+" to "+
+       (Math.max.apply(null, rated.filter(function(w){return w.effort>=10;})
+          .map(function(w){ return tonFor(w.date,w.program)||0; }))/1000).toFixed(1)+
+       " tonnes. A 10 that covers both is telling me I trained, not that I "+
+       "emptied the tank. Anchor it: 10 is no further rep on the last set, 8 "+
+       "is one or two left, 6 is finished comfortably. This note goes away "+
+       "when the spread comes back.")
+    : "The spread is wide enough to mean something.";
+  if(unRef) note += " "+unRef+" reformer session"+(unRef===1?" has":"s have")+
+    " no rating. That is the session with no load numbers at all, so effort is "+
+    "the only progression measure it can ever have.";
+  c.appendChild(el("div","note", note));
+  return c;
+}
+
+function nigglesCard(){
+  var ns=D.niggles||[];
+  if(!ns.length) return null;
+  var live=ns.filter(function(n){ return n.live; });
+  var c=el("div","card");
+  cardHead(c, live.length?"var(--warn)":"var(--good)", "Flares",
+    live.length ? live.length+" live" : "none live");
+  var rs=el("div","rows");
+  ns.slice().sort(function(a,b){ return (b.live?1:0)-(a.live?1:0)
+      || (a.from<b.from?1:-1); }).forEach(function(n){
+    var row=el("button","row"), m=el("div","m");
+    m.appendChild(el("div","n", n.what));
+    var sv=scoresOf(n);
+    /* One date when both were scored the same day, or each says its own. */
+    var same=sv.length && sv.every(function(v){ return v.latest[0]===sv[0].latest[0]; });
+    var said=sv.map(function(v){ return v.label.replace(" knee","")+" "+nfmt(v.latest[1])+
+      (same?"":" on "+fmt(v.latest[0])); }).join(", ")+(same?" on "+fmt(sv[0].latest[0]):"");
+    m.appendChild(el("div","s", (said ? said+" \u00B7 " : "")+
+      n.where+" \u00B7 since "+fmtY(n.from)+
+      (n.until ? ", settled "+fmtY(n.until) : "")));
+    row.appendChild(m);
+    var tag=el("div","v", n.live?"live":"settled");
+    tag.style.color = n.live ? "var(--warn)" : "var(--sec)";
+    row.appendChild(tag);
+    var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+    row.onclick=function(){ go({v:"niggle", id:n.what}); };
+    rs.appendChild(row);
+  });
+  c.appendChild(rs);
+  c.appendChild(el("div","note",
+    "Mine to report, like everything else here: these are the ones I have told "+
+    "Claude about. An empty list means I have not reported one, not that "+
+    "nothing hurts."));
+  return c;
+}
+
+function viewNiggle(app, id){
+  var n=(D.niggles||[]).filter(function(x){ return x.what===id; })[0];
+  if(!n){ app.appendChild(el("div","note","Not found.")); return; }
+  app.appendChild(el("h1",null,n.what));
+  app.appendChild(el("div","kick", n.where+" \u00B7 "+fmtFull(n.from)+
+    (n.until ? " to "+fmtFull(n.until) : " to now")));
+  var c=el("div","card");
+  cardHead(c, n.live?"var(--warn)":"var(--good)", n.live?"Live":"Settled",
+    n.live ? "" : fmtY(n.until));
+  c.appendChild(el("div","note", n.story));
+  app.appendChild(c);
+  if(n.score){
+    var ks=el("div","card"), sc=scoresOf(n);
+    cardHead(ks,"#FF9F0A","Score","out of 10, after training");
+    if(sc.length){
+      var hs=el("div","sides");
+      sc.forEach(function(v){
+        var one=el("div"), kh=el("div","hero rnd",nfmt(v.latest[1])); kh.style.color=v.color;
+        one.appendChild(kh); one.appendChild(el("div","n",v.label));
+        one.appendChild(el("div","sub",fmtFull(v.latest[0]))); hs.appendChild(one);
+      });
+      ks.appendChild(hs);
+      var long=sc.filter(function(v){ return v.series.length>1; }), A=long[long.length-1], B=long.length>1?long[0]:null;
+      if(A) ks.appendChild(chart({points:A.series, color:A.color, height:120, unit:"",
+        name:A.label, label:"Knee scores", floor:0, ceil:10, fill:!B,
+        second:B&&B.series, secondColor:B&&B.color, secondName:B&&B.label}));
+      ks.appendChild(el("div","note",sc[0].note));
+    } else ks.appendChild(el("div","empty","No scores yet. One for each knee at the end of "+
+      "every session: 0 is nothing, 10 is the worst it has been."));
+    app.appendChild(ks);
+  }
+  if(n.managing){
+    var m=el("div","card");
+    cardHead(m,"var(--tint)","What I am doing about it","");
+    m.appendChild(el("div","note", n.managing));
+    app.appendChild(m);
+  }
+  var aff=(n.affects||[]).filter(function(k){ return (D.ex||{})[k]; });
+  if(aff.length){
+    app.appendChild(el("div","lbl","Exercises it bears on"));
+    var rs=el("div","rows");
+    aff.forEach(function(k){
+      var e=D.ex[k], row=el("button","row"), mm=el("div","m");
+      mm.appendChild(el("div","n", e[1]));
+      row.appendChild(mm);
+      var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+      row.onclick=function(){ go({v:"exercise", id:k}); };
+      rs.appendChild(row);
+    });
+    app.appendChild(rs);
+  }
+}
+
+/* Blood pressure, for the annual cardiology review.
+   Everything here is measured except the line marked as David's own account:
+   this record starts 16 Aug 2025 and he was already at 105/65, so the 180/110
+   he ran at before the December 2022 heart attack is history he has told me,
+   not a reading, and D8 says where a number comes from is recorded. */
+function bpCard(){
+  var b=D.bpSummary, v=(D.vitals||{}).bp_sys;
+  if(!b || !v) return null;
+  var sel=(state.bodyRange && state.bodyRange.bp) || "m";
+  var days=rangeDays(sel);
+  var sysW=windowed(v.series, days);
+  var diaAll=v.second||[], diaBy={};
+  diaAll.forEach(function(p){ diaBy[p[0]]=p[1]; });
+  var diaW=sysW.map(function(p){ return [p[0], diaBy[p[0]]]; })
+               .filter(function(p){ return p[1]!=null; });
+  /* The average, not the median. This card used a median and every vital page
+     uses an average, so the same 25 readings read 109/60 here and 108.6/59.8
+     on the blood pressure page, which is two numbers for one question. David
+     spotted it on 27 Dec 2026. A median is arguably the better statistic for a
+     blood pressure, but not better enough to be worth disagreeing with the
+     rest of the app about: the two differ by 0.4 across his record. */
+  var ms=sysW.length ? avgOf(sysW) : null;
+  var md=diaW.length ? avgOf(diaW) : null;
+  var c=el("div","card");
+  cardHead(c,"#FF375F","Blood pressure", sysW.length+" readings");
+  var seg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", sel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.bp=rg[0];
+      render();
+    };
+    seg.appendChild(bt);
+  });
+  c.appendChild(seg);
+  var hero=el("div","hero rnd"); hero.style.color="#FF375F";
+  hero.textContent = (ms!=null && md!=null)
+    ? roundLike(ms, sysW, 0)+"/"+roundLike(md, diaW, 0) : "\u2013";
+  hero.appendChild(el("small",null,"average"));
+  c.appendChild(hero);
+  c.appendChild(el("div","sub", sysW.length
+    ? rangeLabel(sel)+" \u00B7 "+fmtY(sysW[0][0])+" to "+fmtY(sysW[sysW.length-1][0])
+    : "no readings in this range"));
+  c.appendChild(chart({points:sysW, color:"#FF375F", height:116,
+    second:diaW, unit:"mmHg", label:"Blood pressure",
+    dots:(sysW.length<=40), lineWidth:(sysW.length>90?1.3:sysW.length>45?1.8:2.3)}));
+  var hi=sysW.filter(function(p){ return p[1]>=130; }).length;
+  var lo=sysW.filter(function(p){ return p[1]<=95; }).length;
+  c.appendChild(statGrid([
+    [hi, "at or above 130"],
+    [lo, "at or below 95"],
+    [sysW.length, "readings"]], "var(--sec)"));
+  if(b.offMed){
+    c.appendChild(el("div","lbl","Coming off the medication"));
+    var rs=el("div","rows");
+    [["Before", b.offMed.before],["After", b.offMed.after]].forEach(function(x){
+      var row=el("div","row flat"), m=el("div","m");
+      m.appendChild(el("div","n", x[0]));
+      m.appendChild(el("div","s", x[1][2]+" readings"));
+      row.appendChild(m);
+      var val=el("div","v", x[1][0]+"/"+x[1][1]); val.style.color="#FF375F";
+      row.appendChild(val); rs.appendChild(row);
+    });
+    c.appendChild(rs);
+    c.appendChild(el("div","note", b.offMed.what+", and it did not move."));
+  }
+  c.appendChild(el("div","note",
+    "The figures above cover the range selected; the whole record is "+b.n+
+    " readings at a median of "+b.median[0]+"/"+b.median[1]+", with "+
+    b.atOrAbove130+" at or above 130. "+
+    "From the Omron cuff, every reading I have taken. This record begins "+
+    fmtY(b.from)+", nearly three years after the heart attack, and I was "+
+    "already at 105/65 by then, so it does not show the change itself. What "+
+    "came before is my own account and not a reading here: "+b.statedHistory+
+    " My doctors put the difference down to the gym work and my weight being "+
+    "in the normal range. Readings, not a diagnosis: my cardiologist reads these, "+
+    "I do not."));
+  return c;
+}
+
+/* Outdoor walks, in a card of their own and never among the sessions: T.B.
+   asked to see them, and a stroll counted as training would bend every session
+   figure. Rule D22. */
+function walkClock(min){
+  var t=Math.round(min), h=Math.floor(t/60), m=t%60;
+  return h ? h+"h "+(m<10?"0":"")+m+"m" : m+"m";
+}
+function walkPace(min, km){
+  if(!km) return "\u2013";
+  var s=Math.round(min*60/km);
+  return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+}
+function walksCard(){
+  var all=D.walks||[];
+  if(!all.length) return null;
+  var sel=(state.bodyRange && state.bodyRange.walks) || "m";
+  var cut=cutoffFor(rangeDays(sel));
+  var ws=all.filter(function(w){ return !cut || w.date>=cut; });
+  var c=el("div","card");
+  cardHead(c,"#63E6E2","Outdoor walks", rangeLabel(sel).toLowerCase());
+  var seg=el("div","seg");
+  RANGES.forEach(function(rg){
+    var bt=el("button", sel===rg[0]?"on":"", rg[1]);
+    bt.onclick=function(){
+      state.bodyRange=state.bodyRange||{};
+      state.bodyRange.walks=rg[0];
+      render();
+    };
+    seg.appendChild(bt);
+  });
+  c.appendChild(seg);
+  var hero=el("div","hero rnd"); hero.style.color="#63E6E2";
+  hero.textContent=String(ws.length);
+  hero.appendChild(el("small",null,ws.length===1?"walk":"walks"));
+  c.appendChild(hero);
+  /* An average has to come from walks that carry both halves of it, and it is
+     weighted: a two minute stroll must not count the same as an hour. */
+  var km=0, min=0, pk=0, pm=0, hb=0, hm=0;
+  var hikes=ws.filter(function(w){ return w.hike; }).length;
+  ws.forEach(function(w){
+    min+=w.minutes;
+    if(w.km){ km+=w.km; pk+=w.km; pm+=w.minutes; }
+    if(w.avgHR){ hb+=w.avgHR*w.minutes; hm+=w.minutes; }
+  });
+  c.appendChild(el("div","sub", ws.length
+    ? fmtY(ws[0].date)+" to "+fmtY(ws[ws.length-1].date)+
+      (hikes ? ", including "+hikes+(hikes===1?" hike":" hikes") : "")
+    : "no walks in this range"));
+  if(ws.length){
+    c.appendChild(statGrid([[km.toFixed(1),"km in total"],
+      [(min/60).toFixed(1),"hours in total"], [(km/ws.length).toFixed(1),"km a walk"]],"var(--fg)"));
+    c.appendChild(statGrid([[walkPace(pm,pk),"min per km"],
+      [pm?(pk/pm*60).toFixed(1):"\u2013","km/h"],
+      [hm?Math.round(hb/hm):"\u2013","average bpm"]],"var(--fg)"));
+  }
+  /* A window longer than the record must not pass for a quiet year. */
+  if(!cut || cut<all[0].date) c.appendChild(el("div","note",
+    "Walks on file start "+fmtY(all[0].date)+". Earlier ones have not been imported yet."));
+  /* Body size, not a footnote: without it an EP reads the pace as fitness. */
+  var pace=el("div","sub","Usually walked at a companion's pace, so speed here is not my limit.");
+  pace.style.marginTop="16px"; c.appendChild(pace);
+  c.appendChild(el("div","note","From the Apple Watch, and not counted as sessions."));
+  if(!ws.length) return c;
+  var box=el("div","rows"), shown=ws.slice().reverse(), SHOW=5;
+  function fill(n){
+    box.textContent="";
+    shown.slice(0,n).forEach(function(w){
+      var r=el("div","row flat"), m=el("div","m");
+      var yr=w.date.slice(0,4);
+      m.appendChild(el("div","n", fmtFull(w.date)+
+        (yr===String(D.currentTo).slice(0,4) ? "" : " "+yr)+(w.hike ? ", hike" : "")));
+      m.appendChild(el("div","s", walkClock(w.minutes)+
+        (w.km ? " \u00B7 "+walkPace(w.minutes,w.km)+" per km" : "")+
+        (w.avgHR ? " \u00B7 "+w.avgHR+" bpm" : "")));
+      r.appendChild(m);
+      var v=el("div","v", w.km ? w.km.toFixed(2)+" km" : "\u2013");
+      v.style.color="#63E6E2"; r.appendChild(v); box.appendChild(r);
+    });
+  }
+  fill(SHOW);
+  var out=[c,box];
+  if(shown.length>SHOW){
+    var more=el("button","showall","Show all "+shown.length+" walks");
+    more.onclick=function(){ fill(shown.length); more.remove(); };
+    out.push(more);
+  }
+  return out;
+}
+
+function viewBody(app){
+  app.appendChild(el("h1",null,"Body"));
+  /* Vitals reach back further than the first recorded session, so this must
+     use the vitals' own range. D.window is the training window. */
+  var vw = D.vitalWindow || D.window;
+  app.appendChild(el("div","kick", vw ? (fmtY(vw[0])+" to "+
+    fmtY(D.currentTo||vw[1])) : "Apple Health"));
+  var V=D.vitals||{};
+  var defs=[{ key:"phase", label:"Phase", build:phaseCard },
+            { key:"nig", label:"Flares", build:nigglesCard },
+            { key:"bp", label:"Blood pressure", build:bpCard },
+            { key:"trends", label:"Trends", build:trendsCard }];
+  [["Heart",["rhr","whr","recovery","hrv","bp_sys"]],
+   ["Fitness",["vo2"]],
+   ["Body",["weight","waist","fat","lean","knee_left","knee_right"]],
+   /* The night markers sit together: they are measured by the same watch over
+      the same hours and they move together. Christmas night 2026 showed why,
+      raising the wrist temperature to the second highest of 94 readings while
+      REM fell and breathing rate rose. Wrist temperature and breathing
+      disturbances were in the health store with 94 and 93 nights of history
+      and reached no page at all until 26 Dec 2026. */
+   ["Sleep",["sleep","temp","breath","resp"]],
+   ["Every day",["steps","protein","kcal","spo2"]]].forEach(function(g){
+    var keys=g[1].filter(function(k){ return V[k]; });
+    if(!keys.length) return;
+    defs.push({ key:"g"+g[0], label:g[0], build:function(){
+      var gid=g[0];
+      var sel=(state.bodyRange && state.bodyRange[gid]) || "m";
+      var out=[el("div","lbl",gid)];
+      /* The range control sits with its section, so Heart and Sleep can be
+         read over different windows: a resting heart rate is a month-long
+         story, a night's temperature is a week-long one. */
+      var seg=el("div","seg");
+      RANGES.forEach(function(rg){
+        var b=el("button", sel===rg[0]?"on":"", rg[1]);
+        b.onclick=function(){
+          state.bodyRange=state.bodyRange||{};
+          state.bodyRange[gid]=rg[0];
+          render();
+        };
+        seg.appendChild(b);
+      });
+      out.push(seg);
+      var box=el("div","card");
+      keys.forEach(function(k){ box.appendChild(vitalRow(k, sel)); });
+      out.push(box);
+      return out;
+    }});
+  });
+  defs.push({ key:"walks", label:"Outdoor walks", build:walksCard });
+  sections(app, "body", defs);
+  app.appendChild(srcNote("Apple Health, an Omron cuff, a BodyMonitor scale and MacroFactor. "+
+    "Tap any measure for its full chart. Current to "+
+    (D.currentTo?fmtY(D.currentTo):"no export yet")+"."));
+}
+
+function viewVital(app,k){
+  var v=(D.vitals||{})[k];
+  if(!v){ app.appendChild(el("div","empty","Not tracked.")); return; }
+  app.appendChild(el("h1",null,v.label));
+  app.appendChild(el("div","kick", v.series.length+" readings"));
+  /* This page used to declare its own RANGES and its own windowed(), shadowing
+     the ones every other section uses: three choices instead of five, defaulting
+     to All instead of 28 days. Worse, the headline was v.latest, the most recent
+     reading, which no range can change, and the comparison beside it was first
+     quarter against last quarter of the WHOLE record. So the control moved the
+     chart and nothing else, and the big number sat there identical in every
+     range. David caught it on 27 Dec 2026. That is the fault the Body rows were
+     rebuilt to remove on 26 Dec: a headline that does not answer the window the
+     reader selected. */
+  var rng = (state.bodyRange && state.bodyRange["v_" + k]) || "m";
+  var days = rangeDays(rng);
+  var pts = windowed(v.series, days);
+  var secBy = {};
+  (v.second || []).forEach(function(p){ secBy[p[0]] = p[1]; });
+  var ptsSec = pts.map(function(p){ return [p[0], secBy[p[0]]]; })
+                  .filter(function(p){ return p[1] != null; });
+  var c=el("div","card glow"); c.style.setProperty("--g","rgba(26,217,232,.22)");
+  var seg=el("div","seg");
+  RANGES.forEach(function(r){
+    var b=el("button", rng===r[0]?"on":"", r[1]);
+    b.onclick=function(){
+      state.bodyRange = state.bodyRange || {};
+      state.bodyRange["v_" + k] = r[0];
+      render();
+    };
+    seg.appendChild(b);
+  });
+  c.appendChild(seg);
+  var avg = avgOf(pts);
+  var avgSec = ptsSec.length ? avgOf(ptsSec) : null;
+  var hero=el("div","hero rnd"); hero.style.color=v.color;
+  /* An empty window gets a dash, the same as the Body row gives it. This page
+     used to fall back to the last reading in the whole record and caption it
+     "average", so a week with no weigh-in showed a weight: a number for a
+     window that holds none, while the row beside it honestly said so. */
+  hero.textContent = !pts.length ? "\u2013"
+    : (avgSec != null)
+      ? roundLike(avg, v.series, v.dp) + "/" + roundLike(avgSec, v.second, v.dp)
+      : v.round ? nfmt(avgFor(v,pts)) : roundLike(avg, v.series, v.dp);
+  hero.appendChild(el("small",null, !pts.length ? v.unit
+    : v.round ? v.unit+" or more" : "average " + v.unit));
+  c.appendChild(hero);
+  /* Against the matching window before this one, not first against last, for
+     the reason the Body rows give: a daily measure bounces, and first against
+     last reads as a trend when it is two individual days. */
+  var prev = windowed(v.series, days ? days * 2 : 0);
+  /* An empty window has no average, and comparing nothing with 90 cm read as
+     "down 90" on the waist page. 1 Jan 2027. */
+  var cmp = days && pts.length ? prev.slice(0, Math.max(0, prev.length - pts.length)) : [];
+  var sub=el("div","sub");
+  var bits = [pts.length
+    ? pts.length + (pts.length===1?" reading":" readings") +
+      ", " + fmtY(pts[0][0]) + " to " + fmtY(pts[pts.length-1][0])
+    : "nothing in the last " + rangeLabel(rng).toLowerCase()];
+  bits.push("latest " + (v.latestPair || nfmt(v.latest[1])) + " on " + fmtY(v.latest[0]));
+  sub.textContent = bits.join(" \u00B7 ");
+  c.appendChild(sub);
+  var fdv=foodDays(v,days);
+  if(fdv) c.appendChild(el("div","sub fooddays","Counts "+fdv.kept+" of "+fdv.n+" days. Left out: "+
+    fdv.low+" too low, "+fdv.blank+" blank or unfinished"));
+  if(cmp.length){
+    var dw2=deltaWord({first:avgFor(v,cmp), last:avgFor(v,pts), good:v.good});
+    var em2=el("div","sub");
+    em2.innerHTML='<span style="color:'+dw2.c+';font-weight:700">'+esc(dw2.w)+
+      "</span>" + (dw2.w==="steady" ? "" : " on the period before");
+    c.appendChild(em2);
+  }
+  var ssv=sinceStart(v);
+  if(ssv){
+    var bl=el("div","sub");
+    bl.style.cssText="margin-top:9px;font-size:15px;color:var(--fg)";
+    bl.innerHTML='<b style="color:var(--good);font-size:22px;'+
+      'font-family:-apple-system,SF Pro Rounded,system-ui;font-weight:800">'+
+      ssv.drop+" "+esc(v.unit)+' '+esc(ssv.dir)+'</b> from '+esc(ssv.base.value+" "+v.unit)+
+      " "+esc(ssv.base.label)+", "+esc(fmtY(ssv.base.date));
+    c.appendChild(bl);
+  }
+  var chartBox=el("div");
+  var shaded = k==="weight";
+  chartBox.appendChild(chart({points:pts, phases:shaded, ghosts:windowed(v.skipped||[],days), color:v.color, height:150, unit:v.unit,
+    second:ptsSec, label:v.label, dots:pts.length<=40,
+    lineWidth:(pts.length>90?1.3:pts.length>45?1.8:2.3)}));
+  c.appendChild(chartBox);
+  var pk = shaded && phaseKey(pts); if(pk) c.appendChild(pk);
+  if(v.note) c.appendChild(el("div","note",v.note));
+  app.appendChild(c);
+
+  app.appendChild(el("div","lbl","Readings"));
+  var box=el("div","rows"), SHOW=40, gone={}, shown=pts.slice();
+  windowed(v.skipped||[],days).forEach(function(p){ gone[p[0]]=1; shown.push(p); });
+  shown.sort(function(a,b){ return a[0]<b[0]?1:-1; });
+  function fill(n){
+    box.textContent="";
+    shown.slice(0,n).forEach(function(p){
+      var r=el("div","row flat");
+      var m=el("div","m"); m.appendChild(el("div","n",fmtY(p[0]))); r.appendChild(m);
+      var paired = (secBy[p[0]] != null)
+        ? nfmt(p[1]) + "/" + nfmt(secBy[p[0]])
+        : nfmt(p[1]);
+      if(gone[p[0]]) m.appendChild(el("div","s","Left out of the average"));
+      var val=el("div","v", paired+" "+v.unit);
+      val.style.color=gone[p[0]]?"var(--dim)":v.color;
+      r.appendChild(val);
+      box.appendChild(r);
+    });
+  }
+  fill(SHOW);
+  app.appendChild(box);
+  if(shown.length>SHOW){
+    var more=el("button","showall","Show all "+shown.length+" readings");
+    more.onclick=function(){ fill(shown.length); more.remove(); };
+    app.appendChild(more);
+  }
+}
+
+/* --------------------------------------------------------- EXERCISES tab */
+function viewExercises(app){
+  app.appendChild(el("h1",null,"Exercises"));
+  var ex=D.ex||{}, keys=Object.keys(ex);
+  app.appendChild(el("div","kick", keys.length+" tracked"));
+  var cl=climbCard(null,false); if(cl) app.appendChild(cl);
+  var st=D.stalls;
+  if(st && st.watched){
+    var cs=el("div","card");
+    var any=(st.stalled||[]).length;
+    cardHead(cs, any?"var(--warn)":"var(--good)", "Loads that have stopped",
+      st.watched+" watched");
+    if(any){
+      var rs=el("div","rows");
+      st.stalled.forEach(function(r){
+        var row=el("button","row"), m=el("div","m");
+        m.appendChild(el("div","n", r.name));
+        m.appendChild(el("div","s", "unchanged since "+fmtFull(r.since)+
+          ", "+r.weeks+" weeks"));
+        row.appendChild(m);
+        row.appendChild(loadCell(r.kg+" kg","var(--warn)"));
+        var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+        row.onclick=function(){ go({v:"exercise", id:r.key}); };
+        rs.appendChild(row);
+      });
+      cs.appendChild(rs);
+    } else {
+      var h=el("div","hero rnd"); h.style.color="var(--good)";
+      h.textContent="None";
+      h.appendChild(el("small",null,"every prescribed load still moving"));
+      cs.appendChild(h);
+    }
+    cs.appendChild(el("div","note",
+      "A kilogram exercise on a current card whose prescribed load has not "+
+      "changed in "+st.weeks+" weeks. Bands, Stair Master levels, springs and "+
+      "rep counts are left out: unchanged means something different for each "+
+      "of those. So are exercises taken off a card, which are retired rather "+
+      "than stalled."+
+      (st.medianWeeks!=null ? " My own median gap between load changes is "+
+        st.medianWeeks+" weeks." : "")+
+      (st.longestMoving ? " Longest still inside the window: "+
+        st.longestMoving.name+", "+st.longestMoving.weeks+" weeks." : "")));
+    app.appendChild(cs);
+  }
+  var inp=el("input","search"); inp.type="search";
+  inp.placeholder="Search exercises"; inp.value=state.q;
+  inp.oninput=function(){ state.q=inp.value; redrawList(); };
+  app.appendChild(inp);
+  var host=el("div"); app.appendChild(host);
+
+  function redrawList(){
+    host.innerHTML="";
+    var q=state.q.toLowerCase().trim();
+    var order=["warm","lower","push","pull","carry","core","reformer","mob","cool"];
+    var any=false;
+    order.forEach(function(cat){
+      var ks=keys.filter(function(k){
+        return ex[k][0]===cat && (!q || ex[k][1].toLowerCase().indexOf(q)>=0); });
+      if(!ks.length) return;
+      any=true;
+      var meta=(D.cats||{})[cat]||{name:cat,color:"#8E8E93"};
+      host.appendChild(el("div","lbl",meta.name));
+      var box=el("div","rows");
+      ks.sort(function(a,b){ return ex[a][1]<ex[b][1]?-1:1; }).forEach(function(k){
+        var e=ex[k];
+        var row=el("button","row");
+        var dt=el("span","dot"); dt.style.background=meta.color; row.appendChild(dt);
+        var m=el("div","m");
+        m.appendChild(el("div","n",e[1]));
+        /* An exercise measured in springs or bands keeps its history in the
+           entry's trailing object, not at index 8. This row read index 8 only,
+           so every reformer exercise said "no sessions yet" above a detail
+           page full of them. One accessor now, used in both places. */
+        var hist=exHistory(e);
+        var ses=hist.length;
+        m.appendChild(el("div","s", ses?(ses+" session"+(ses===1?"":"s")):"no sessions yet"));
+        row.appendChild(m);
+        var cur=ses ? hist[ses-1][1] : null;
+        if(cur!=null){ var v=el("div","v", cur+(e[2]?" "+e[2]:""));
+          v.style.color=meta.color; row.appendChild(v); }
+        var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+        row.onclick=function(){ go({v:"exercise",id:k}); };
+        box.appendChild(row);
+      });
+      host.appendChild(box);
+    });
+    if(!any) host.appendChild(el("div","empty","Nothing matches \u201C"+esc(state.q)+"\u201D."));
+  }
+  redrawList();
+  var eb=el("button","editbtn","Edit this page");
+  eb.onclick=function(){ openSheet("exercises", [
+    { key:"search", label:"Search", build:function(){ return null; } },
+    { key:"list",   label:"Exercise list", build:function(){ return null; } }
+  ]); };
+  app.appendChild(eb);
+  app.appendChild(srcNote("Grouped by movement, not by programme number, so the November "+
+    "renumbering does not move anything."));
+}
+
+function viewExercise(app,k){
+  var e=(D.ex||{})[k];
+  if(!e){ app.appendChild(el("div","empty","Unknown exercise.")); return; }
+  var meta=(D.cats||{})[e[0]]||{name:e[0],color:"#8E8E93"};
+  app.appendChild(el("h1",null,e[1]));
+  app.appendChild(el("div","kick",meta.name));
+  var sessions=e[8]||[], series=e[4]||[];
+  var isText = !series.length && e[9];
+
+  var c=el("div","card glow"); c.style.setProperty("--g","rgba(122,92,255,.22)");
+  if(sessions.length){
+    var cur=sessions[sessions.length-1];
+    var hero=el("div","hero rnd"); hero.style.color=meta.color;
+    hero.textContent=String(cur[1]);
+    hero.appendChild(el("small",null,e[2]||""));
+    c.appendChild(hero);
+    var best=sessions.reduce(function(a,b){
+      return (typeof b[1]==="number" && b[1]>a) ? b[1] : a; }, 0);
+    c.appendChild(el("div","sub","Latest "+fmtY(cur[0])+
+      (best&&best!==cur[1] ? " \u00B7 best "+best+" "+(e[2]||"") : "")+
+      " \u00B7 "+sessions.length+" sessions"));
+  }
+  if(series.length>1){
+    var lp=sessions.length>1?sessions.map(function(s){return [s[0],s[1]];}):series;
+    c.appendChild(chart({points:lp, phases:true,
+      color:meta.color, height:150, step:true, unit:e[2]||"", label:e[1],
+      dots:(sessions.length<=40)}));
+    var pk=phaseKey(lp); if(pk) c.appendChild(pk);
+  } else if(!isText){
+    c.appendChild(el("div","empty","Only one reading so far."));
+  }
+  if(e[5]) c.appendChild(el("div","note",e[5]));
+  /* A spring-measured exercise has no numeric hero and no numeric chart, so
+     without this the page opened with an empty card above the real content. */
+  if(c.childNodes.length) app.appendChild(c);
+
+  if(e[7]){
+    var s2=e[7];
+    var c2=el("div","card");
+    cardHead(c2,meta.color,s2.label,s2.unit);
+    c2.appendChild(chart({points:s2.series, phases:true, color:meta.color, height:104, step:true,
+      unit:s2.unit, label:s2.label}));
+    if(s2.note) c2.appendChild(el("div","note",s2.note));
+    app.appendChild(c2);
+  }
+
+  /* Spring progression. A reformer setting is ordered but is not a weight, so
+     it gets its own chart with its own scale and is never put beside a
+     kilogram. Direction is per exercise: on the planks and the table top lift
+     offs a LIGHTER spring is harder, because the spring steadies the carriage.
+     David confirmed that 26 Dec 2026, and without it his two plank
+     progressions would have charted as him easing off. */
+  if(isText && e[9] && e[9].springs && e[9].springs.length>1){
+    var sp=e[9].springs, inv=!!e[9].inverse;
+    var first=sp[0][1], last=sp[sp.length-1][1];
+    var cs=el("div","card");
+    cardHead(cs, meta.color, "Spring", inv?"lighter is harder":"heavier is harder");
+    var moved = last!==first;
+    var harder = moved && ((last<first)===inv);
+    var hsp=el("div","hero rnd"); hsp.style.color=meta.color;
+    hsp.textContent=sp[sp.length-1][0] ? springName(last) : "\u2013";
+    cs.appendChild(hsp);
+    cs.appendChild(el("div","sub", moved
+      ? (harder?"Up from ":"Back from ")+springName(first)+
+        " \u00B7 "+sp.length+" card versions"
+      : "Unchanged across "+sp.length+" card versions"));
+    cs.appendChild(chart({phases:true, points:sp.map(function(x){return [x[0],x[1]];}),
+      color:meta.color, height:104, step:true, label:e[1]+" spring",
+      dots:(sp.length<=40), lineWidth:2.3}));
+    if(e[9].springNote) cs.appendChild(el("div","note", e[9].springNote));
+    app.appendChild(cs);
+  }
+
+  var xn=notesCard(notesWhere(function(n){ return n.exercise===e[1]; }),
+    function(n){ return fmtFull(n.date); },
+    function(n){ return {v:"session",id:n.date+"|"+pshort(n.program)}; });
+  if(xn) app.appendChild(xn);
+
+  /* Both history lists below are the live card carried forward, not something
+     David typed in on the day. He reports changes and misses and nothing else,
+     so a row with nothing flagged against it is one he did as prescribed. That
+     is the same rule the spreadsheet's Sources sheet states, in the same words,
+     and it has to be on the page too: a reader who is not David (T.B., S.C.,
+     S.P.) has no way to know the convention, and an unlabelled list of dates
+     reads as a log of observations. He asked for this 27 Dec 2026 and said it
+     applies to every exercise and every programme, not just the reformer. */
+  function provenance(){
+    return el("div","note",
+      "What the live card prescribed, carried forward. I report every change "
+      + "and every missed session or exercise, so a row with nothing flagged "
+      + "against it is one I did as prescribed.");
+  }
+
+  if(isText && e[9] && e[9].sessions){
+    app.appendChild(el("div","lbl","History"));
+    var tb=el("div","rows");
+    e[9].sessions.slice().reverse().forEach(function(r){
+      var row=el("div","row flat");
+      var m=el("div","m"); m.appendChild(el("div","n",fmtY(r[0])));
+      m.appendChild(el("div","s",r[1]+" reps")); row.appendChild(m);
+      var v=el("div","v",r[2]); v.style.color=meta.color; row.appendChild(v);
+      tb.appendChild(row);
+    });
+    app.appendChild(tb);
+    app.appendChild(provenance());
+    return;
+  }
+
+  /* every session this exercise appeared in, tapping through to that session */
+  var appear=sessionsForExercise(e[1]);
+  if(appear.length){
+    app.appendChild(el("div","lbl","Sessions"));
+    var box=el("div","rows");
+    appear.slice(0,40).forEach(function(a){
+      var hasW=false;
+      (D.workouts||[]).forEach(function(w){
+        if(w.date===a.date && w.program===a.program) hasW=true; });
+      var row=el(hasW?"button":"div", hasW?"row":"row flat");
+      var dt=el("span","dot"); dt.style.background=colFor(a.program,a.date); row.appendChild(dt);
+      var m=el("div","m");
+      m.appendChild(el("div","n",fmtFull(a.date)));
+      m.appendChild(el("div","s",pshort(a.program)+", "+
+        (a.row.sets&&a.row.sets!=="-"?a.row.sets+" \u00D7 ":"")+(a.row.reps||"")));
+      row.appendChild(m);
+      if(a.row.load&&a.row.load!=="-") row.appendChild(loadCell(a.row.load, meta.color));
+      if(hasW){ var ch=el("span","chev"); ch.textContent="\u203A"; row.appendChild(ch);
+        row.onclick=function(){ go({v:"session",id:a.date+"|"+a.program}); }; }
+      box.appendChild(row);
+    });
+    app.appendChild(box);
+    if(appear.length>40) app.appendChild(el("div","note",
+      "Showing the most recent 40 of "+appear.length+" sessions."));
+    app.appendChild(provenance());
+  }
+}
+</script>
+<script>
+/* ---------------------------------------------------------------- router */
+var TABS=[
+ ["today","Today",'<path d="M12 3 3 10v10h6v-6h6v6h6V10z" fill="currentColor"/>'],
+ ["programs","Programs",'<rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 9.5h8M8 14.5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'],
+ ["sessions","Sessions",'<path d="M3 13h3.5l2-5.5 3 11 2.5-7 1.8 3.5H21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ["body","Body",'<path d="M12 20.5S4 15.3 4 9.9A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 8 1.9c0 5.4-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>'],
+ ["exercises","Exercises",'<path d="M5 9v6M19 9v6M8 7v10M16 7v10M8 12h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>']
+];
+function drawTabs(){
+  var n=document.getElementById("tabs");
+  var pill=n.querySelector(".pill");
+  if(!pill){
+    n.innerHTML="";
+    pill=el("div","pill"); n.appendChild(pill);
+    TABS.forEach(function(t){
+      var b=el("button");
+      b.setAttribute("role","tab");
+      b.dataset.tab=t[0];
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>'+esc(t[1]);
+      b.onclick=function(){ setTab(t[0]); };
+      n.appendChild(b);
+    });
+  }
+  var btns=[].slice.call(n.querySelectorAll("button"));
+  btns.forEach(function(b){
+    var on = b.dataset.tab===state.tab;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on?"true":"false");
+  });
+  movePill();
+}
+function movePill(){
+  var n=document.getElementById("tabs");
+  var pill=n.querySelector(".pill");
+  var on=n.querySelector("button.on");
+  if(!pill||!on) return;
+  var nb=n.getBoundingClientRect(), ob=on.getBoundingClientRect();
+  pill.style.width=ob.width+"px";
+  pill.style.transform="translateX("+(ob.left-nb.left)+"px)";
+}
+window.addEventListener("resize", movePill);
+function render(){
+  var app=document.getElementById("app");
+  app.innerHTML="";
+  var v=el("div","view"); app.appendChild(v);
+  var top=state.stack.length ? state.stack[state.stack.length-1] : null;
+  if(top){
+    var bw=el("div","backwrap");
+    var b=el("button","back");
+    b.setAttribute("aria-label","Back");
+    b.innerHTML='<svg viewBox="0 0 11 19" fill="none" aria-hidden="true">'+
+      '<path d="M9.5 1.5 2 9.5l7.5 8" stroke="currentColor" stroke-width="2.1" '+
+      'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.onclick=back; bw.appendChild(b); v.appendChild(bw);
+    if(top.v==="session") viewSession(v,top.id);
+    else if(top.v==="exercise") viewExercise(v,top.id);
+    else if(top.v==="climb") viewClimb(v,top.id);
+    else if(top.v==="vital") viewVital(v,top.id);
+    else if(top.v==="award") viewAward(v,top.id);
+    else if(top.v==="niggle") viewNiggle(v,top.id);
+  } else {
+    if(state.tab==="today") viewToday(v);
+    else if(state.tab==="programs") viewPrograms(v);
+    else if(state.tab==="sessions") viewSessions(v);
+    else if(state.tab==="body") viewBody(v);
+    else viewExercises(v);
+  }
+  drawTabs();
+}
+/* pick a sensible opening program */
+(function(){
+  var nx=nextSession();
+  if(nx) state.seg=nx.p.id;
+})();
+render();
+
+/* Is this the newest page? GitHub lets a phone reuse the page for ten minutes,
+   and a Home Screen icon has no reload button, so on 30 Dec 2026 David closed
+   and reopened it and still got the old one. Each time the page is opened or
+   come back to, it reads the live page past every cache and, if the build has
+   changed, moves to it. One move per build a minute, so it can never spin. Offline or on any error it does nothing: an old page beats none. */
+var BUILD=(document.querySelector('meta[name="build"]')||{}).content||"";
+var freshBusy=false;
+function checkFresh(){
+  if(freshBusy || !BUILD || !pdfHere()) return Promise.resolve(false);
+  freshBusy=true;
+  return fetch(location.pathname+"?check="+Date.now(), {cache:"no-store"})
+    .then(function(r){ return r.ok ? r.text() : ""; })
+    .then(function(t){
+      var m=t.match(/<meta name="build" content="([0-9a-f]{10})">/);
+      if(!m || m[1]===BUILD) return false;
+      var was=(sessionStorage.getItem("movedTo")||"").split(" ");
+      if(was[0]===m[1] && Date.now()-(+was[1]) < 60000) return false;
+      sessionStorage.setItem("movedTo", m[1]+" "+Date.now());
+      location.replace(location.pathname+"?v="+m[1]);
+      return true;
+    })
+    .catch(function(){ return false; })
+    .then(function(x){ freshBusy=false; return x; });
+}
+checkFresh();
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState==="visible") checkFresh(); });
+window.addEventListener("pageshow", function(e){ if(e.persisted) checkFresh(); });
+</script>
+</body>
+</html>
