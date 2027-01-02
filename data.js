@@ -1,7 +1,7 @@
 /* Generated from McDonald_Training_Database.xlsx. Do not edit by hand. */
 const DATA = {
  "since": "2025-08-22",
- "checked": "01 January 2027",
+ "checked": "02 January 2027",
  "ep": "T.B., overseen by S.C.",
  "venue": "KL",
  "source": "Generated from McDonald_Training_Database.xlsx",
@@ -76107,10 +76107,10 @@ const DATA = {
    "key": "rdl",
    "kg": 20.0,
    "since": "2026-12-02",
-   "weeks": 4.3,
+   "weeks": 4.4,
    "awayDays": 0
   },
-  "medianWeeks": 1.6
+  "medianWeeks": 1.7
  },
  "climb": {
   "names": {
@@ -76974,7 +76974,7 @@ const DATA = {
    "sub": "5 Dec to 1 Jan 2027",
    "file": "progress-report.pdf",
    "name": "David McDonald progress report 1 Jan 2027.pdf",
-   "stamp": "d24c33ac51"
+   "stamp": "d2e4650569"
   },
   {
    "id": "p1",
